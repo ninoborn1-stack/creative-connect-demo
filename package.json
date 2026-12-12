@@ -18,6 +18,7 @@
     "brand-assets": "node scripts/brand-assets.mjs",
     "test:pages": "playwright test",
     "check:dashes": "node scripts/check-dashes.mjs",
+    "check:name": "node scripts/check-name.mjs",
     "screenshots:store": "node scripts/store-screenshots.mjs"
   },
   "dependencies": {

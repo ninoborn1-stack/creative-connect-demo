@@ -25,7 +25,7 @@ export default async function WaitlistPage({ params }: PageProps<"/[lang]/wartel
           <WaitlistForm lang={lang} t={t} />
         </div>
         <div className="mt-12 max-w-lg border-t pt-6">
-          <h2 className="meta text-primary">{t.doiTitle}</h2>
+          <h2 className="meta text-[var(--sky)]">{t.doiTitle}</h2>
           <p className="mt-2 text-base text-muted-foreground sm:text-sm">{t.doiText}</p>
         </div>
       </div>

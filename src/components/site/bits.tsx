@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
+import { LINKS } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 import { Photo, type PhotoName } from "@/components/site/photo";
 
@@ -9,7 +10,7 @@ import { Photo, type PhotoName } from "@/components/site/photo";
 export function Eyebrow({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <p className={cn("meta flex items-center gap-3 text-muted-foreground", className)}>
-      <span aria-hidden className="size-2 shrink-0 bg-primary" />
+      <span aria-hidden className="size-2 shrink-0 rounded-full bg-[var(--sky)]" />
       {children}
     </p>
   );
@@ -48,17 +49,30 @@ export function Section({ id, labelledBy, className, children }: { id?: string; 
 }
 
 const CTA_VARIANTS = {
-  primary: "bg-primary text-primary-foreground hover:bg-primary/85",
+  primary: "bubble bg-primary text-primary-foreground hover:bg-[color-mix(in_oklch,var(--primary)_88%,white)]",
+  sky: "border border-[var(--sky)] text-[var(--sky)] hover:bg-[var(--sky)] hover:text-[var(--ink)]",
   outline: "border border-current hover:bg-foreground hover:text-background hover:border-foreground",
-  light: "bg-[var(--bone)] text-[var(--ink)] hover:bg-white",
+  light: "bubble bg-[var(--bone)] text-[var(--ink)] [--bubble-glow:var(--sky)] hover:bg-white",
   ghost: "border border-white/40 text-white hover:bg-white hover:text-black",
 } as const;
+export const ctaClass = (variant: keyof typeof CTA_VARIANTS = "primary", className?: string) =>
+  cn("btn-shine meta relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-full px-6 whitespace-nowrap transition-[color,background-color,border-color,transform] active:scale-[0.97]", CTA_VARIANTS[variant], className);
 
-// Kantige Plakat-Buttons; externe Ziele (http, mailto) als normaler Link
+// Runde Knöpfe in Kaugummi-Optik; externe Ziele (http, mailto) als normaler Link
 export function CtaLink({ href, children, variant = "primary", className }: { href: string; children: React.ReactNode; variant?: keyof typeof CTA_VARIANTS; className?: string }) {
-  const cls = cn("btn-shine meta relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden px-5 whitespace-nowrap transition-colors", CTA_VARIANTS[variant], className);
+  const cls = ctaClass(variant, className);
   if (/^(https?:|mailto:)/.test(href)) return <a href={href} className={cls}>{children}</a>;
   return <Link href={href} className={cls}>{children}</Link>;
+}
+
+// „Web-App öffnen (Beta mit Einladung)“: Link zur laufenden Web-App (LINKS.webApp in brand.ts)
+export function WebAppLink({ label, className, variant = "sky" }: { label: string; className?: string; variant?: keyof typeof CTA_VARIANTS }) {
+  if (!LINKS.webApp) return null;
+  return (
+    <a href={LINKS.webApp} className={ctaClass(variant, cn("h-auto min-h-12 py-3 text-center whitespace-normal sm:whitespace-nowrap", className))} data-testid="webapp-link">
+      {label} <ArrowUpRight className="size-4 shrink-0" aria-hidden />
+    </a>
+  );
 }
 
 // Endloses Laufband. Inhalt wird verdoppelt, damit die Animation (-50 %) nahtlos ist.
@@ -97,13 +111,13 @@ export function Disc({ className }: { className?: string }) {
 
 export function FaqList({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <div className="border-t">
+    <div className="space-y-2">
       {items.map((f, i) => (
-        <details key={f.q} className="sc-faq group border-b">
+        <details key={f.q} className="sc-faq group gum-card px-5 sm:px-7">
           <summary className="grid cursor-pointer list-none grid-cols-[2.5rem_1fr_auto] items-baseline gap-3 py-6 sm:grid-cols-[4rem_1fr_auto] [&::-webkit-details-marker]:hidden">
             <span className="meta text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
-            <span className="text-lg font-semibold tracking-tight text-balance transition-colors group-hover:text-primary sm:text-2xl">{f.q}</span>
-            <Plus className="size-5 shrink-0 self-center text-primary transition-transform duration-300 group-open:rotate-45" aria-hidden />
+            <span className="text-lg font-semibold tracking-tight text-balance transition-colors group-hover:text-[var(--sky)] sm:text-2xl">{f.q}</span>
+            <Plus className="size-5 shrink-0 self-center text-[var(--sky)] transition-transform duration-300 group-open:rotate-45" aria-hidden />
           </summary>
           <p className="max-w-3xl pb-7 pl-[3.25rem] text-base leading-relaxed text-muted-foreground sm:pl-[4.75rem]">{f.a}</p>
         </details>
@@ -122,7 +136,7 @@ export function PageHero({ eyebrow, title, text, image, children }: { eyebrow: s
       </div>
       <div className="gutter pt-28 pb-12 sm:pb-16">
         <p className="meta flex items-center gap-3 text-white/75">
-          <span aria-hidden className="size-2 bg-primary" />
+          <span aria-hidden className="size-2 shrink-0 rounded-full bg-[var(--sky)]" />
           {eyebrow}
         </p>
         <h1 className="poster mt-6 text-[clamp(2rem,10vw,2.6rem)] min-[400px]:text-[clamp(2.6rem,9vw,8rem)]">{title}</h1>

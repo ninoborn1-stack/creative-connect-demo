@@ -11,7 +11,7 @@ import { CONSENT_FIELD, OWN_HONEYPOT, type SendState } from "@/components/site/b
 // Bausteine der Brevo-Formulare: Feldstil, Honeypots, Einwilligung, Absenden mit Status, Erfolgsanzeige
 
 export const fieldClass = (tone: "default" | "ink" = "default") =>
-  cn("h-12 w-full border bg-transparent px-4 text-base placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-none", tone === "ink" ? "border-white/30" : "border-foreground/30");
+  cn("h-12 w-full rounded-2xl border bg-transparent px-4 text-base placeholder:text-muted-foreground focus-visible:border-[var(--sky)] focus-visible:outline-none", tone === "ink" ? "border-white/30" : "border-foreground/30");
 
 export function Field({ id, label, children, className }: { id: string; label: string; children: React.ReactNode; className?: string }) {
   return (
@@ -57,7 +57,7 @@ export function Consent({ id, lang, text, privacyLink, error }: { id: string; la
           {after}
         </span>
       </label>
-      {invalid && <p id={errorId} className="pl-8 text-base text-primary sm:text-sm" data-testid="consent-error">{error}</p>}
+      {invalid && <p id={errorId} className="pl-8 text-base text-[var(--red-text)] sm:text-sm" data-testid="consent-error">{error}</p>}
     </div>
   );
 }
@@ -66,11 +66,11 @@ export function SubmitRow({ state, label, sending, error, notOpen, hint }: { sta
   return (
     <div className="space-y-2">
     <div className="flex flex-wrap items-center gap-4">
-      <button type="submit" disabled={state === "sending"} className="meta inline-flex h-12 items-center gap-2 bg-primary px-6 whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/85 disabled:opacity-70">
+      <button type="submit" disabled={state === "sending"} className="bubble meta inline-flex h-12 items-center gap-2 rounded-full bg-primary px-7 whitespace-nowrap text-primary-foreground transition-[background-color,transform] hover:bg-[color-mix(in_oklch,var(--primary)_88%,white)] active:scale-[0.97] disabled:opacity-70">
         {state === "sending" && <Loader2 className="size-4 animate-spin" aria-hidden />}
         {state === "sending" ? sending : label}
       </button>
-      <p role="status" aria-live="polite" className={cn("text-base sm:text-sm", state === "error" ? "text-primary" : "text-[var(--stone)]")} data-testid="form-status">
+      <p role="status" aria-live="polite" className={cn("text-base sm:text-sm", state === "error" ? "text-[var(--red-text)]" : "text-[var(--sky)]")} data-testid="form-status">
         {state === "error" ? error : state === "closed" ? notOpen : ""}
       </p>
     </div>
@@ -81,8 +81,8 @@ export function SubmitRow({ state, label, sending, error, notOpen, hint }: { sta
 
 export function Success({ title, text }: { title: string; text: string }) {
   return (
-    <div role="status" className="space-y-2 border-l-4 border-primary pl-4" data-testid="form-success">
-      <p className="flex items-center gap-2 text-2xl font-semibold"><Check className="size-6 text-primary" aria-hidden />{title}</p>
+    <div role="status" className="space-y-2 rounded-2xl border-l-4 border-[var(--sky)] bg-[color-mix(in_oklch,var(--sky)_8%,transparent)] py-3 pr-4 pl-4" data-testid="form-success">
+      <p className="flex items-center gap-2 text-2xl font-semibold"><Check className="size-6 text-[var(--sky)]" aria-hidden />{title}</p>
       <p className="text-muted-foreground">{text}</p>
     </div>
   );

@@ -1,4 +1,5 @@
-import { BadgeCheck, Bell, Heart, Play } from "lucide-react";
+import { BadgeCheck, Play } from "lucide-react";
+import { BrandIcon } from "@/components/site/brand-icons";
 import { APP_NAME } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 import { Photo, type PhotoName } from "@/components/site/photo";
@@ -48,7 +49,7 @@ export function TrackCard({ t }: { t: Cards["track"] }) {
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-semibold">{t.title}</p>
         <p className="meta truncate text-[0.6rem] text-white/65">{t.meta}</p>
-        <Wave className="mt-1 text-[var(--stone)]" />
+        <Wave className="mt-1 text-[var(--sky)]" />
       </div>
     </Glass>
   );
@@ -67,9 +68,9 @@ export function MatchCard({ t }: { t: Cards["match"] }) {
 export function PushCard({ t }: { t: Cards["push"] }) {
   return (
     <Glass className="flex w-64 items-center gap-3 p-3">
-      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[var(--bone)] text-[var(--ink)]"><Heart className="size-4 fill-primary text-primary" /></span>
+      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[var(--bone)] text-primary"><BrandIcon name="bubble" filled className="size-5" /></span>
       <div className="min-w-0">
-        <p className="meta flex items-center gap-1.5 text-[0.6rem] text-white/65"><Bell className="size-3" />{t.app.replace("{app}", APP_NAME)}</p>
+        <p className="meta flex items-center gap-1.5 text-[0.6rem] text-white/65"><BrandIcon name="bell" className="size-3" />{t.app.replace("{app}", APP_NAME)}</p>
         <p className="text-sm leading-snug font-medium">{t.text}</p>
       </div>
     </Glass>
@@ -82,7 +83,7 @@ export function ProfileChip({ t }: { t: Cards["profile"] }) {
       <Avatar name="artists" />
       <div>
         <p className="text-sm leading-tight font-semibold">{t.name}</p>
-        <p className="meta flex items-center gap-1 text-[0.6rem] text-[var(--stone)]"><BadgeCheck className="size-3" />{t.badge} · {t.role}</p>
+        <p className="meta flex items-center gap-1 text-[0.6rem] text-[var(--sky)]"><BadgeCheck className="size-3" />{t.badge} · {t.role}</p>
       </div>
     </Glass>
   );
@@ -92,7 +93,7 @@ export function FilterChips({ chips, className }: { chips: readonly string[]; cl
   return (
     <div className={cn("flex gap-1.5", className)}>
       {chips.map((c, i) => (
-        <span key={c} className={cn("sc-glass meta rounded-full px-3 py-2 text-[0.6rem] whitespace-nowrap", i === 0 && "border-[var(--stone)]/60 text-[var(--stone)]")}>{c}</span>
+        <span key={c} className={cn("sc-glass meta rounded-full px-3 py-2 text-[0.6rem] whitespace-nowrap", i === 0 && "border-[var(--sky)]/60 text-[var(--sky)]")}>{c}</span>
       ))}
     </div>
   );

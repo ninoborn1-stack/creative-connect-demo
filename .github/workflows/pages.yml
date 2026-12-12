@@ -32,6 +32,8 @@ jobs:
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
       - name: Keine Gedankenstriche in Quelltext und Ausgabe
         run: pnpm check:dashes
+      - name: Name prüfen (nur Bubbelgum)
+        run: pnpm check:name
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

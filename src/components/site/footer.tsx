@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { APP_NAME, LEGAL } from "@/lib/brand";
+import { APP_FULL, LEGAL } from "@/lib/brand";
+import { LogoImage } from "@/components/site/logo";
 import { href, type Dict, type Locale } from "@/lib/i18n";
 import { LangLinks } from "@/components/site/lang-links";
 import { FooterWordmark } from "@/components/showcase/footer-wordmark";
@@ -16,9 +17,9 @@ export function Footer({ lang, t }: { lang: Locale; t: Dict }) {
     <footer className="overflow-hidden bg-[var(--ink)] text-[var(--bone)]">
       <div className="gutter grid gap-12 pt-20 pb-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="meta text-white/60">{APP_NAME}</p>
+          <LogoImage height={44} sizes="140px" alt={APP_FULL} className="h-11 w-auto" />
           <p className="mt-4 max-w-md text-2xl leading-tight font-semibold tracking-tight text-balance">{t.footer.claim}</p>
-          <Link href={href(lang, "warteliste")} className="meta mt-8 inline-flex h-12 items-center bg-primary px-5 whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/85">{t.footer.waitlist}</Link>
+          <Link href={href(lang, "warteliste")} className="bubble meta mt-8 inline-flex h-12 items-center rounded-full bg-primary px-6 whitespace-nowrap text-primary-foreground transition-colors hover:bg-[color-mix(in_oklch,var(--primary)_88%,white)]">{t.footer.waitlist}</Link>
           <p className="meta mt-3 text-white/60">{t.footer.soon}</p>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-7">
@@ -29,9 +30,9 @@ export function Footer({ lang, t }: { lang: Locale; t: Dict }) {
                 {c.links.map(([to, label]) => (
                   <li key={to}>
                     {to.startsWith("mailto:") ? (
-                      <a href={to} className="inline-flex min-h-11 min-w-11 items-center text-base text-white/85 transition-colors hover:text-[var(--stone)] sm:text-sm">{label}</a>
+                      <a href={to} className="inline-flex min-h-11 min-w-11 items-center text-base text-white/85 transition-colors hover:text-[var(--sky)] sm:text-sm">{label}</a>
                     ) : (
-                      <Link href={to} className="inline-flex min-h-11 min-w-11 items-center text-base text-white/85 transition-colors hover:text-[var(--stone)] sm:text-sm">{label}</Link>
+                      <Link href={to} className="inline-flex min-h-11 min-w-11 items-center text-base text-white/85 transition-colors hover:text-[var(--sky)] sm:text-sm">{label}</Link>
                     )}
                   </li>
                 ))}

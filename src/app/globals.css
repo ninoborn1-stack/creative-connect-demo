@@ -52,8 +52,8 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Farbwelt: Egyptian Blue #03203D · Stone Blue #639CC5 · Scarlet Red #EB2F33
-   Zwei Blautöne setzen die Stimmung, Scarlet ist der einzige Akzent. */
+/* Farbwelt wie in der App (Flag brandIdentity): Nachtblau #011730 trägt, Himmelblau #55C2F7 zeigt Auswahl,
+   Zustände, Links und Fokus, Rot #D61C26 nur für das Aktive und die wichtigste Aktion. */
 :root {
   /* Light-Mode: kühles Weiß mit Egyptian Blue und Scarlet */
   --background: oklch(0.975 0.007 240);
@@ -104,22 +104,22 @@
   --card-foreground: oklch(0.965 0.008 240);
   --popover: oklch(0.255 0.066 251);
   --popover-foreground: oklch(0.965 0.008 240);
-  --primary: oklch(0.56 0.215 26); /* Scarlet, leicht abgedunkelt: weiße Schrift erreicht 5:1 (WCAG AA) */
+  --primary: oklch(0.56 0.215 26); /* Rot #D61C26: weiße Schrift erreicht 5,2:1 (WCAG AA) */
   --primary-foreground: oklch(0.985 0.005 240);
   --secondary: oklch(0.29 0.065 250);
   --secondary-foreground: oklch(0.965 0.008 240);
   --muted: oklch(0.28 0.06 250);
   --muted-foreground: oklch(0.78 0.04 240);
-  --accent: oklch(0.33 0.075 246);
-  --accent-foreground: oklch(0.85 0.06 240);
+  --accent: oklch(0.312 0.069 247.8); /* #0E3352 */
+  --accent-foreground: oklch(0.772 0.125 232.8); /* Himmelblau */
   --destructive: oklch(0.704 0.191 22.216);
   --success: oklch(0.72 0.16 155);
   --warning: oklch(0.82 0.15 80);
-  --border: oklch(0.67 0.086 241 / 20%);
-  --input: oklch(0.67 0.086 241 / 26%);
-  --ring: oklch(0.67 0.17 26);
+  --border: oklch(0.772 0.125 232.8 / 18%);
+  --input: oklch(0.772 0.125 232.8 / 26%);
+  --ring: oklch(0.772 0.125 232.8); /* Fokus in Himmelblau, 8,9:1 auf Nachtblau */
   --chart-1: oklch(0.65 0.2 26);
-  --chart-2: oklch(0.67 0.086 241);
+  --chart-2: oklch(0.772 0.125 232.8);
   --chart-3: oklch(0.82 0.05 240);
   --chart-4: oklch(0.72 0.11 150);
   --chart-5: oklch(0.8 0.1 75);
@@ -129,8 +129,8 @@
   --sidebar-primary-foreground: oklch(0.985 0.005 240);
   --sidebar-accent: oklch(0.29 0.07 248);
   --sidebar-accent-foreground: oklch(0.94 0.03 240);
-  --sidebar-border: oklch(0.67 0.086 241 / 16%);
-  --sidebar-ring: oklch(0.67 0.17 26);
+  --sidebar-border: oklch(0.772 0.125 232.8 / 16%);
+  --sidebar-ring: oklch(0.772 0.125 232.8);
 }
 
 @layer base {
@@ -179,9 +179,13 @@
   --signal: oklch(0.66 0.23 27); /* helles Scarlet für Hover und kleine Akzente */
   --bone: oklch(0.965 0.008 240);
   --ink: oklch(0.17 0.055 253); /* tiefes Egyptian Blue für Bildflächen und Footer */
-  --stone: oklch(0.67 0.086 241); /* Stone Blue #639CC5, zweite Fläche, z. B. Brands-Laufband */
+  --sky: oklch(0.772 0.125 232.8); /* Himmelblau #55C2F7, zweite Hauptfarbe: Auswahl, Linien, Licht */
+  --font-display: var(--font-sans); /* Überschriften ohne .poster bleiben in Inter (vorher undefiniert, fiel still auf Inter zurück) */
+  --sky-deep: oklch(0.486 0.118 245); /* #0B649D, Himmelblau als Schrift auf hellen Flächen */
+  --red-text: oklch(0.76 0.14 22); /* #FF8A80, Rot als kleine Schrift auf Nachtblau (7,9:1) */
 }
-.site { --radius: 0.2rem; }
+/* Weiche Formsprache wie das Logo: runde Karten und Knöpfe, aufgeblasene Flächen mit Glanzlicht */
+.site { --radius: 1rem; }
 
 @utility gutter {
   padding-inline: max(1rem, 4vw, env(safe-area-inset-left), env(safe-area-inset-right));
@@ -251,8 +255,8 @@ html {
   .pv-burst { opacity: 0; }
 }
 
-/* Rote Schrift auf dunklem Grund: etwas heller als das Button-Rot, damit kleine Texte WCAG AA erreichen */
-.dark .text-primary { color: oklch(0.68 0.19 26); }
+/* Rote Schrift auf dunklem Grund: heller als das Button-Rot, damit kleine Texte WCAG AA erreichen (#FF8A80, 7,9:1) */
+.dark .text-primary { color: var(--red-text); }
 
 /* ==========================================================================
    DJ-PULT-INTRO (src/components/site/deck-intro.tsx): Vorhang beim ersten Laden der Startseite.
@@ -298,3 +302,31 @@ html.intro-on.intro-skip .intro { animation: intro-skip .35s ease-out forwards; 
 
 /* Formularfelder: beim Fokussieren Abstand zu Navigation und eingeblendeter Tastatur halten */
 input, select, textarea { scroll-margin-block: 6rem 9rem; }
+
+/* ==========================================================================
+   KAUGUMMI-DETAILS: aufgeblasene Knöpfe und Karten mit weichem Glanzlicht (wie das B im Logo).
+   Weich und rund, aber zurückhaltend: ein Glanz oben, ein weicher Schatten unten, keine Comic-Effekte.
+   ========================================================================== */
+@utility bubble {
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 -10px 18px -10px rgb(0 0 0 / 0.28),
+    0 12px 28px -14px color-mix(in oklch, currentColor 0%, var(--bubble-glow, var(--primary)) 90%);
+}
+@utility gum-card {
+  border-radius: 1.75rem;
+  background: linear-gradient(180deg, color-mix(in oklch, var(--sky) 7%, var(--card)), var(--card));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 24px 60px -30px rgb(0 0 0 / 0.65);
+}
+/* Glanzpunkt in Kaugummi-Optik, z. B. auf Badges und dem aktiven Punkt */
+@utility gloss {
+  background-image: radial-gradient(40% 55% at 30% 25%, rgb(255 255 255 / 0.55), transparent 70%);
+}
+/* Glänzende Kaugummiblase in Himmelblau (Symbole in „Mehr in der App“): Glanz oben links, weicher Schatten innen */
+.gum-bubble {
+  background:
+    radial-gradient(38% 38% at 32% 28%, rgb(255 255 255 / 0.75), transparent 70%),
+    radial-gradient(circle at 50% 60%, var(--sky), color-mix(in oklch, var(--sky) 70%, var(--ink)) 100%);
+  box-shadow: inset 0 -6px 12px -4px rgb(1 23 48 / 0.35), 0 14px 30px -14px var(--sky);
+}

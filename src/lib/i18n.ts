@@ -1,4 +1,4 @@
-import { APP_NAME } from "@/lib/brand";
+import { APP_FULL, APP_NAME } from "@/lib/brand";
 import { de } from "@/content/de";
 import { en } from "@/content/en";
 
@@ -11,8 +11,8 @@ const DICTS = { de, en } as const;
 export type Dict = typeof de;
 
 export const hasLocale = (value: string): value is Locale => (LOCALES as readonly string[]).includes(value);
-// {app} in allen Texten durch den aktuellen App-Namen ersetzen
-const withName = (d: Dict): Dict => JSON.parse(JSON.stringify(d).replaceAll("{app}", APP_NAME));
+// {appFull} (Vollform „Bubbelgum social“) und {app} (Kurzform „Bubbelgum“) in allen Texten ersetzen
+const withName = (d: Dict): Dict => JSON.parse(JSON.stringify(d).replaceAll("{appFull}", APP_FULL).replaceAll("{app}", APP_NAME));
 const CACHE = new Map<Locale, Dict>();
 export function getDict(lang: Locale): Dict {
   if (!CACHE.has(lang)) CACHE.set(lang, withName(DICTS[lang]));

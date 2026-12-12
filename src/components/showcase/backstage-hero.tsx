@@ -74,7 +74,7 @@ export function BackstageHero({ lang, t, children }: { lang: Locale; t: Dict; ch
         <MotionScope tilt className="sc-bs-stage" aria-hidden>
           {/* Zähler: läuft live mit, ohne Bewegung steht die 5 */}
           <div className="sc-bs-count">
-            <p className="meta text-[var(--stone)]">{h.counter}</p>
+            <p className="meta text-[var(--sky)]">{h.counter}</p>
             <p className="sc-bs-n poster"><span key={`${city}-${step}`} className="sc-bs-n-live">{step}</span><span className="sc-bs-n-static">{c.found}</span></p>
             <p className="meta text-white/60">{h.of}</p>
             <div className="sc-bs-bar">{Array.from({ length: 5 }, (_, i) => <i key={i} data-on={i < step ? "" : undefined} data-in={i < c.found ? "" : undefined} data-hit={i === c.found - 1 ? "" : undefined} />)}</div>
@@ -85,7 +85,7 @@ export function BackstageHero({ lang, t, children }: { lang: Locale; t: Dict; ch
                 <span className="sc-hero-edge" />
                 <PhoneFrame time={UI[lang].status} className="mx-0 bg-[#070b14]" pw="var(--bs-pw)">
                   <div className="flex h-full flex-col bg-[var(--ink)] px-3 pb-4 text-[var(--bone)]">
-                    <p className="meta flex items-center gap-1.5 text-[0.55rem] whitespace-nowrap text-[var(--stone)]"><Lock className="size-3 shrink-0" />Backstage · {t.showcase.backstage.mode}</p>
+                    <p className="meta flex items-center gap-1.5 text-[0.55rem] whitespace-nowrap text-[var(--sky)]"><Lock className="size-3 shrink-0" />Backstage · {t.showcase.backstage.mode}</p>
                     <p key={city} className="sc-bs-city poster mt-2 text-[1.9rem] leading-none">{c.city}</p>
                     <p className="meta mt-1.5 text-[0.6rem] text-white/65">{c.dates}</p>
                     <div key={`deck-${city}`} className="sc-bs-deck">
@@ -93,7 +93,7 @@ export function BackstageHero({ lang, t, children }: { lang: Locale; t: Dict; ch
                         <div key={card.title + i} className="sc-bs-card" data-state={done ? (i === c.found - 1 ? "liked" : i < step ? "out" : "wait") : i < step ? "out" : i === step ? "in" : "wait"} data-found={i === c.found - 1 ? "" : undefined}>
                           <span className="relative block h-[50%] overflow-hidden rounded-t-[14px]"><Photo name={card.image as PhotoName} sizes="240px" /></span>
                           <div className="grid gap-1 p-3">
-                            <span className="meta text-[0.55rem] text-[var(--stone)]">{h.kinds[card.kind as keyof typeof h.kinds]}</span>
+                            <span className="meta text-[0.55rem] text-[var(--sky)]">{h.kinds[card.kind as keyof typeof h.kinds]}</span>
                             <span className="text-[0.95rem] leading-tight font-semibold">{card.title}</span>
                             <span className="text-[0.7rem] text-white/65">{card.sub}</span>
                           </div>
@@ -109,7 +109,7 @@ export function BackstageHero({ lang, t, children }: { lang: Locale; t: Dict; ch
               <div key={`ok-${city}`} className="sc-bs-confirm sc-glass">
                 <p className="meta flex items-center gap-2 text-[0.6rem] text-[var(--bone)]"><span className="grid size-5 place-items-center rounded-full bg-primary"><Check className="size-3" /></span>{h.confirmed}</p>
                 <p className="mt-2 text-base font-semibold">{place}</p>
-                <p className="meta mt-1 text-[0.58rem] text-[var(--stone)]" data-testid="bs-after">{after}</p>
+                <p className="meta mt-1 text-[0.58rem] text-[var(--sky)]" data-testid="bs-after">{after}</p>
                 <div className="mt-2 flex items-center justify-between gap-3">
                   <p className="meta text-[0.58rem] whitespace-nowrap text-white/70">{c.session.date} · {c.session.time}</p>
                   <span className="flex -space-x-2">

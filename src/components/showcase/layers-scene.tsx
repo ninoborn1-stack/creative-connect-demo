@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, Bookmark, Heart, MessageCircle, Ticket } from "lucide-react";
+import { ArrowUpRight, Ticket } from "lucide-react";
+import { BrandIcon } from "@/components/site/brand-icons";
 import { APP_NAME } from "@/lib/brand";
 import { href, type Dict, type Locale } from "@/lib/i18n";
 import { Photo, type PhotoName } from "@/components/site/photo";
@@ -30,7 +31,10 @@ export function LayersScene({ lang, t }: { lang: Locale; t: Dict }) {
   const faces = [
     <>
       <p className="sc-fc-city poster">{city}</p>
-      <div className="sc-fc-map" aria-hidden>{[["24%", "34%"], ["68%", "22%"], ["50%", "70%"]].map(([x, y]) => <span key={x + y} className="sc-ly-pin" style={{ left: x, top: y }} />)}</div>
+      <ul className="sc-fc-near" aria-hidden>
+        <li className="sc-fc-radius"><span className="sc-ly-pin" />{s.near.radius}</li>
+        {s.near.places.map(([name, km]) => <li key={name}><span className="sc-ly-pin" /><span className="truncate">{name}</span><b>{km}</b></li>)}
+      </ul>
       <div className="sc-fc-tabs">{Array.from({ length: 5 }, (_, i) => <span key={i} />)}</div>
     </>,
     <>
@@ -42,20 +46,20 @@ export function LayersScene({ lang, t }: { lang: Locale; t: Dict }) {
     </>,
     <>
       <div className="sc-fc-swipe" aria-hidden><span className="sc-ly-trail" /><span className="sc-ly-finger" /></div>
-      <span className="sc-fc-stamp"><Heart className="size-4 fill-current" />{s.stamp}</span>
+      <span className="sc-fc-stamp"><BrandIcon name="pin" filled className="size-4" />{s.stamp}</span>
       <div className="sc-fc-chips">
-        <span className="sc-fc-chip"><Bookmark className="size-3.5" />{s.save}</span>
+        <span className="sc-fc-chip"><BrandIcon name="pin" className="size-3.5" />{s.save}</span>
         <span className="sc-fc-chip sc-fc-chip--hot"><Ticket className="size-3.5" />{s.tickets}</span>
       </div>
     </>,
     <>
       <div className="sc-fc-box sc-fc-match"><div className="flex -space-x-3"><Avatar name="for-artists" className="size-12" /><Avatar name="artists" className="size-12" /></div><p className="accent text-[1.6rem] leading-none">{t.showcase.cards.match.title}</p></div>
-      <div className="sc-fc-box sc-fc-row sc-ly-chat"><MessageCircle className="size-3.5 shrink-0 text-[var(--stone)]" /><span className="text-[0.72rem] leading-tight">{s.chat}</span><span className="sc-ly-typing"><i /><i /><i /></span></div>
+      <div className="sc-fc-box sc-fc-row sc-ly-chat"><BrandIcon name="messages" className="size-3.5 text-[var(--sky)]" /><span className="text-[0.72rem] leading-tight">{s.chat}</span><span className="sc-ly-typing"><i /><i /><i /></span></div>
     </>,
     <>
       <Link href={href(lang, "backstage")} className="sc-fc-box sc-fc-backstage" data-testid="space-backstage">
         <span className="sc-lock" aria-hidden><i /><b /></span>
-        <span className="meta text-[0.56rem] whitespace-nowrap text-[var(--stone)]">{s.backstage.label}</span>
+        <span className="meta text-[0.56rem] whitespace-nowrap text-[var(--sky)]">{s.backstage.label}</span>
         <span className="poster text-[1.75rem] leading-[0.95]">{s.backstage.free}</span>
         <span className="meta inline-flex items-center gap-1 text-[0.52rem] whitespace-nowrap text-white/80">{s.backstage.more}<ArrowUpRight className="size-3" /></span>
       </Link>
@@ -67,7 +71,7 @@ export function LayersScene({ lang, t }: { lang: Locale; t: Dict }) {
       <div aria-hidden className="sc-grid sc-space-grid absolute inset-0 -z-10" />
       <div className="gutter grid items-center gap-8 py-16 sm:py-20 lg:py-12 xl:grid-cols-[minmax(0,clamp(21rem,24vw,30rem))_1fr] xl:py-8">
         <div className="relative z-10">
-          <p className="meta flex items-center gap-3 text-[var(--stone)]"><span aria-hidden className="size-2 bg-primary" />{s.eyebrow}</p>
+          <p className="meta flex items-center gap-3 text-[var(--sky)]"><span aria-hidden className="size-2 shrink-0 rounded-full bg-[var(--sky)]" />{s.eyebrow}</p>
           <h2 id="space-title" className="poster mt-6 text-[clamp(2.4rem,7vw,6rem)] xl:text-[clamp(2.2rem,2.6vw,3.4rem)]"><Accent text={s.title} /></h2>
           <p className="mt-6 max-w-md text-lg text-white/80">{s.text.replace("{app}", APP_NAME)}</p>
         </div>

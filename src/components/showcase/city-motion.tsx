@@ -1,4 +1,5 @@
-import { Heart, Sparkles, UserPlus } from "lucide-react";
+import { Sparkles, UserPlus } from "lucide-react";
+import { BrandIcon } from "@/components/site/brand-icons";
 import type { Dict, Locale } from "@/lib/i18n";
 import { Eyebrow } from "@/components/site/bits";
 import { Photo, type PhotoName } from "@/components/site/photo";
@@ -37,7 +38,7 @@ export function CityMotion({ lang, t }: { lang: Locale; t: Dict }) {
   const tracks: Tile[] = CARDS.filter((c) => c.kind === "music").map((c) => ({ key: c.id, label: `${c.title}, ${c.sub[lang]}`, node: (
     <div className="sc-city-card flex w-72 items-center gap-3 p-3">
       <Img name={c.image} className="size-16 rounded-lg" />
-      <div className="min-w-0 flex-1"><p className="truncate font-semibold">{c.title}</p><p className="meta truncate text-[0.6rem] text-white/60">{c.sub[lang]}</p><Wave className="mt-1.5 text-[var(--stone)]" /></div>
+      <div className="min-w-0 flex-1"><p className="truncate font-semibold">{c.title}</p><p className="meta truncate text-[0.6rem] text-white/60">{c.sub[lang]}</p><Wave className="mt-1.5 text-[var(--sky)]" /></div>
     </div>
   ) }));
   const places: Tile[] = [
@@ -49,10 +50,11 @@ export function CityMotion({ lang, t }: { lang: Locale; t: Dict }) {
       <div className="min-w-0"><p className="truncate text-sm font-semibold">{p.name}</p><p className="meta truncate text-[0.55rem] text-white/60">{p.sub}</p></div>
     </div>
   ) }));
-  const icons = [Heart, UserPlus, Sparkles, Sparkles, Sparkles];
+  const Collab = ({ className }: { className?: string }) => <BrandIcon name="collab" className={className} />;
+  const icons = [Collab, UserPlus, Sparkles, Sparkles, Sparkles];
   const moments: Tile[] = s.moments.map((m, i) => {
     const Icon = icons[i];
-    return { key: m, label: m, node: <p className="sc-city-moment"><Icon className="size-3.5 text-[var(--stone)]" />{m}</p> };
+    return { key: m, label: m, node: <p className="sc-city-moment"><Icon className="size-3.5 text-[var(--sky)]" />{m}</p> };
   });
   const mix = (a: Tile[], b: Tile[]) => a.flatMap((x, i) => (b[i] ? [x, b[i]] : [x]));
   const rows = [

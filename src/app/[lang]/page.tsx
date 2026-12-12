@@ -6,7 +6,8 @@ import { cn } from "@/lib/utils";
 import { APP_NAME } from "@/lib/brand";
 import { getDict, hasLocale, href, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
-import { CtaLink, Eyebrow, FaqList, Section, SectionHeading } from "@/components/site/bits";
+import { CtaLink, Eyebrow, FaqList, Section, SectionHeading, WebAppLink } from "@/components/site/bits";
+import { MoreInApp } from "@/components/showcase/more-in-app";
 import { Photo } from "@/components/site/photo";
 import { StoreBadges } from "@/components/site/stores";
 import { WaitlistForm } from "@/components/site/waitlist-form";
@@ -39,16 +40,19 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
         <div className="gutter grid min-h-[calc(100svh-4rem)] grid-cols-[minmax(0,1fr)] items-center gap-12 py-10 sm:py-14 lg:grid-cols-12 lg:gap-8 lg:py-6 [@media(orientation:landscape)_and_(max-height:540px)]:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] [@media(orientation:landscape)_and_(max-height:540px)]:items-start [@media(orientation:landscape)_and_(max-height:540px)]:gap-6 [@media(orientation:landscape)_and_(max-height:540px)]:py-6">
           <div className="lg:col-span-6 xl:col-span-7">
-            <p className="meta flex items-center gap-3 text-[var(--stone)]"><span aria-hidden className="size-2 bg-primary" />{t.hero.eyebrow}</p>
+            <p className="meta flex items-center gap-3 text-[var(--sky)]"><span aria-hidden className="size-2 shrink-0 rounded-full bg-[var(--sky)]" />{t.hero.eyebrow}</p>
             <h1 id="hero-title" className="poster mt-6 text-[clamp(2rem,10.5vw,2.8rem)] min-[400px]:text-[clamp(2.8rem,8.4vw,9rem)] lg:text-[clamp(3.4rem,4.8vw,6.5rem)] [@media(orientation:landscape)_and_(max-height:540px)]:mt-3 [@media(orientation:landscape)_and_(max-height:540px)]:text-[2.6rem]">
-              {t.hero.title} <span className="text-primary">{t.hero.accent}</span>
+              {t.hero.title} <span className="text-[var(--sky)]">{t.hero.accent}</span>
             </h1>
             <p className="mt-8 max-w-xl text-lg text-white/85 sm:text-xl [@media(orientation:landscape)_and_(max-height:540px)]:mt-4 [@media(orientation:landscape)_and_(max-height:540px)]:text-base">{t.hero.lead}</p>
-            <div className="mt-10 flex flex-col gap-2 sm:flex-row [@media(orientation:landscape)_and_(max-height:540px)]:mt-5">
+            <div className="mt-10 flex flex-col gap-2 sm:flex-row sm:flex-wrap [@media(orientation:landscape)_and_(max-height:540px)]:mt-5">
               <CtaLink href={href(lang, "warteliste")}>{t.hero.primary} <ArrowUpRight className="size-4" aria-hidden /></CtaLink>
-              <PreviewLink screen="swipe" className="btn-shine meta relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden border border-white/40 px-5 whitespace-nowrap text-white transition-colors hover:bg-white hover:text-black" testId="hero-try">{t.hero.secondary} <ArrowDown className="size-4" aria-hidden /></PreviewLink>
+              <WebAppLink label={t.stores.webBeta} />
             </div>
-            <p className="meta mt-6 text-white/70">{t.hero.note}</p>
+            <p className="meta mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-white/70">
+              <span>{t.hero.note}</span>
+              <PreviewLink screen="swipe" className="inline-flex min-h-11 items-center gap-2 text-[var(--sky)] underline-offset-4 hover:underline" testId="hero-try">{t.hero.secondary} <ArrowDown className="size-4" aria-hidden /></PreviewLink>
+            </p>
           </div>
           <div className="lg:col-span-6 xl:col-span-5">
             <HeroShowcase lang={lang} t={t} />
@@ -63,10 +67,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       {/* ---------- 01 Drei Kernnutzen ---------- */}
       <Section id="nutzen" labelledBy="benefits-title">
         <SectionHeading reveal id="benefits-title" eyebrow={t.benefits.eyebrow} title={t.benefits.title} />
-        <ol className="mt-14 grid gap-px border bg-border lg:grid-cols-3">
+        <ol className="mt-14 grid gap-3 lg:grid-cols-3">
           {t.benefits.items.map((b) => (
-            <li key={b.n} className="flex flex-col gap-10 bg-background p-6 sm:p-8">
-              <span className="poster text-6xl text-primary">{b.n}</span>
+            <li key={b.n} className="gum-card flex flex-col gap-10 p-6 sm:p-8">
+              <span className="poster text-6xl text-[var(--sky)]">{b.n}</span>
               <div>
                 <h3 className="poster text-[1.5rem] min-[400px]:text-[clamp(1.8rem,2.6vw,2.6rem)]">{b.title}</h3>
                 <p className="mt-3 text-muted-foreground">{b.text}</p>
@@ -76,8 +80,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </ol>
       </Section>
 
-      {/* ---------- Probier's selbst: interaktive Vorschau ---------- */}
+      {/* ---------- 02 Probier's selbst: interaktive Vorschau ---------- */}
       <TrySection lang={lang} t={t} />
+
+      {/* ---------- 03 Mehr in der App: Chancen, Förderung, Beruflich, Reels, Sounds, Samples ---------- */}
+      <MoreInApp t={t} />
 
       {/* ---------- 02 Die Szene in Bewegung ---------- */}
       <CityMotion lang={lang} t={t} />
@@ -85,14 +92,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       {/* ---------- 03 Zugang: Offen, Geprüft, Backstage ---------- */}
       <Section id="zugang" labelledBy="access-title" className="border-t">
         <SectionHeading reveal id="access-title" eyebrow={t.access.eyebrow} title={t.access.title} />
-        <ol className="mt-14 grid gap-px border bg-border lg:grid-cols-3">
+        <ol className="mt-14 grid gap-3 lg:grid-cols-3">
           {t.access.levels.map((level, i) => {
             const backstage = level.key === "backstage";
             const to = backstage ? href(lang, "backstage") : level.key === "verified" ? href(lang, "warteliste", undefined, { rolle: "artist" }) : href(lang, "warteliste");
             return (
-              <li key={level.key} className={cn("flex flex-col gap-6 p-6 sm:p-8", backstage ? "bg-[var(--ink)] text-[var(--bone)]" : "bg-background")}>
-                <span className="meta flex items-center gap-2 text-[var(--stone)]">
-                  {backstage ? <Lock className="size-4" aria-hidden /> : <span aria-hidden className="size-2 bg-primary" />}
+              <li key={level.key} className={cn("gum-card flex min-w-0 flex-col gap-6 p-6 sm:p-8", backstage && "bg-[var(--ink)] text-[var(--bone)] ring-1 ring-[var(--sky)]/25")}>
+                <span className="meta flex items-center gap-2 text-[var(--sky)]">
+                  {backstage ? <Lock className="size-4" aria-hidden /> : <span aria-hidden className="size-2 shrink-0 rounded-full bg-[var(--sky)]" />}
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="flex-1">
@@ -100,7 +107,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                   <p className={cn("mt-3 font-semibold", backstage ? "text-white" : "text-foreground")}>{level.who}</p>
                   <p className={cn("mt-2", backstage ? "text-white/75" : "text-muted-foreground")}>{level.text}</p>
                 </div>
-                <CtaLink href={to} variant={backstage ? "light" : i === 0 ? "primary" : "outline"} className="self-start">
+                <CtaLink href={to} variant={backstage ? "light" : i === 0 ? "primary" : "sky"} className="h-auto min-h-12 max-w-full self-start py-3 text-center whitespace-normal sm:whitespace-nowrap">
                   {level.cta} <ArrowUpRight className="size-4" aria-hidden />
                 </CtaLink>
               </li>
@@ -110,15 +117,15 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       </Section>
 
       {/* ---------- 04 Algorithmus an oder aus ---------- */}
-      <section id="algorithmus" aria-labelledby="algo-title" className="gutter grid scroll-mt-16 gap-12 bg-[var(--stone)] py-20 text-[var(--ink)] sm:py-28 lg:grid-cols-12">
+      <section id="algorithmus" aria-labelledby="algo-title" className="gutter grid scroll-mt-16 gap-12 bg-[var(--sky)] py-20 text-[var(--ink)] sm:py-28 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="meta flex items-center gap-3"><span aria-hidden className="size-2 bg-[var(--ink)]" />{t.algo.eyebrow}</p>
+          <p className="meta flex items-center gap-3"><span aria-hidden className="size-2 rounded-full bg-[var(--ink)]" />{t.algo.eyebrow}</p>
           <h2 id="algo-title" className="poster mt-6 text-[clamp(2.4rem,8vw,7rem)] lg:text-[clamp(3rem,5.6vw,6.5rem)]">{t.algo.title} <span className="text-outline [--stroke:var(--ink)]">{t.algo.accent}</span></h2>
           <p className="mt-6 max-w-xl sm:text-lg">{t.algo.text}</p>
         </div>
-        <ul className="grid gap-px self-end border border-[var(--ink)]/20 bg-[var(--ink)]/20 lg:col-span-5">
+        <ul className="grid gap-3 self-end lg:col-span-5">
           {algos.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="flex gap-4 bg-[var(--stone)] p-5">
+            <li key={title} className="flex gap-4 rounded-[1.75rem] bg-white/35 p-5 shadow-[inset_0_1px_0_rgb(255_255_255/.5),0_18px_40px_-24px_rgb(1_23_48/.55)]">
               <Icon className="mt-1 size-6 shrink-0" aria-hidden />
               <div><h3 className="text-xl font-semibold">{title}</h3><p className="mt-1">{text}</p></div>
             </li>
@@ -128,10 +135,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       {/* ---------- 05 Für Artists ---------- */}
       <section id="artists" aria-labelledby="artists-title" className="grid scroll-mt-16 lg:grid-cols-2">
-        <div className="gutter flex flex-col justify-center bg-primary py-16 text-primary-foreground sm:py-24">
-          <p className="meta flex items-center gap-3"><span aria-hidden className="size-2 bg-[var(--bone)]" />{t.forArtists.eyebrow}</p>
+        <div className="gutter relative isolate flex flex-col justify-center overflow-hidden bg-[var(--ink)] py-16 text-[var(--bone)] sm:py-24">
+          <span aria-hidden className="absolute -bottom-40 -left-40 -z-10 size-[34rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklch,var(--primary)_32%,transparent),transparent)]" />
+          <p className="meta flex items-center gap-3 text-[var(--sky)]"><span aria-hidden className="size-2 rounded-full bg-[var(--sky)]" />{t.forArtists.eyebrow}</p>
           <h2 id="artists-title" className="poster mt-6 text-[clamp(2.4rem,7vw,6rem)] lg:text-[clamp(3rem,4.6vw,5.5rem)]">{t.forArtists.title}</h2>
-          <p className="mt-6 max-w-lg sm:text-lg">{t.forArtists.text}</p>
+          <p className="mt-6 max-w-lg text-white/85 sm:text-lg">{t.forArtists.text}</p>
           <div className="mt-10">
             <CtaLink href={href(lang, "artists")} variant="light">{t.forArtists.cta} <ArrowUpRight className="size-4" aria-hidden /></CtaLink>
           </div>
@@ -142,13 +150,13 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       </section>
 
       {/* ---------- 06 Für Veranstalter, Studios & Unternehmen ---------- */}
-      <section id="fuer-alle" aria-labelledby="audiences-title" className="scroll-mt-16 pt-20 sm:pt-32">
+      <section id="fuer-alle" aria-labelledby="audiences-title" className="scroll-mt-16 py-20 sm:py-32">
         <div className="gutter">
           <SectionHeading reveal id="audiences-title" eyebrow={t.audiences.eyebrow} title={t.audiences.title} />
         </div>
-        <ul className="mt-14 grid gap-px bg-border sm:mt-20 lg:grid-cols-3">
+        <ul className="gutter mt-14 grid gap-3 sm:mt-20 lg:grid-cols-3">
           {t.audiences.items.map((a, i) => (
-            <li key={a.title} className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden sm:aspect-[16/9] lg:aspect-[4/5] bg-[var(--ink)] text-[var(--bone)]">
+            <li key={a.title} className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-[var(--ink)] text-[var(--bone)] shadow-[0_24px_60px_-30px_rgb(0_0_0/.65)] sm:aspect-[16/9] lg:aspect-[4/5]">
               <Photo name={audienceImages[i]} sizes="(max-width: 768px) 100vw, 33vw" pictureClassName="-z-10" className="opacity-60 grayscale transition-all duration-700 group-hover:scale-105 group-hover:opacity-85 group-hover:grayscale-0" />
               <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[var(--ink)] via-[var(--ink)]/40 to-transparent" />
               <div className="p-5 sm:p-8">
@@ -156,7 +164,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                   <Link href={href(lang, a.key as "veranstalter" | "unternehmen")} className="inline-flex min-h-11 items-center after:absolute after:inset-0">{a.title}</Link>
                 </h3>
                 <p className="mt-3 max-w-sm text-white/85">{a.text}</p>
-                <span className="meta mt-6 inline-flex items-center gap-2 text-[var(--stone)]">{t.audiences.cta} <ArrowUpRight className="size-4" aria-hidden /></span>
+                <span className="meta mt-6 inline-flex items-center gap-2 text-[var(--sky)]">{t.audiences.cta} <ArrowUpRight className="size-4" aria-hidden /></span>
               </div>
             </li>
           ))}
@@ -179,8 +187,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       {/* ---------- 08 Abschluss: Warteliste ---------- */}
       <section id="warteliste" aria-labelledby="final-title" className="gutter grid scroll-mt-16 gap-12 bg-[var(--ink)] py-20 text-[var(--bone)] sm:py-28 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <p className="meta flex items-center gap-3 text-white/75"><span aria-hidden className="size-2 bg-primary" />{t.finalCta.eyebrow}</p>
-          <h2 id="final-title" className="poster mt-6 text-[clamp(2.6rem,8vw,7rem)] lg:text-[clamp(3rem,5vw,6rem)]">{t.finalCta.title} <span className="text-primary">{t.finalCta.accent}</span></h2>
+          <p className="meta flex items-center gap-3 text-white/75"><span aria-hidden className="size-2 shrink-0 rounded-full bg-[var(--sky)]" />{t.finalCta.eyebrow}</p>
+          <h2 id="final-title" className="poster mt-6 text-[clamp(2.6rem,8vw,7rem)] lg:text-[clamp(3rem,5vw,6rem)]">{t.finalCta.title} <span className="text-[var(--sky)]">{t.finalCta.accent}</span></h2>
           <p className="mt-6 max-w-lg text-white/85 sm:text-lg">{t.finalCta.text}</p>
           <StoreBadges lang={lang} t={t.stores} className="mt-10" />
         </div>

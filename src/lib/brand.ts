@@ -2,26 +2,36 @@
 // Firmenangaben werden nur hier gepflegt, alle Seiten lesen von hier.
 // Alles mit PLATZHALTER im Kommentar muss vor dem Livegang ersetzt werden (Liste auch im README).
 
-export const APP_NAME = "Bubblegum"; // Arbeitstitel, zentral austauschbar
+// Marke: Kurzform im Fließtext nach der ersten Nennung, Vollform in Logo, Seitentiteln und Rechtstexten.
+// Schreibweise genau wie im Logo-Schriftzug: Bubbelgum (mit „el“). Repo, Ordner und Pfade bleiben intern unverändert.
+export const APP_NAME = "Bubbelgum";
+export const APP_FULL = "Bubbelgum social";
 
-// Farbwelt (siehe docs/design-konzept.md). Die CSS-Tokens in src/app/globals.css nutzen dieselben Werte.
+// Farbwelt wie in der App (bubblegum-app, packages/ui-tokens, Flag brandIdentity). Die CSS-Tokens in
+// src/app/globals.css nutzen dieselben Werte. Nachtblau trägt, Himmelblau zeigt Auswahl und Zustände,
+// Rot nur für das Aktive und die wichtigste Aktion. Kontrast (WCAG AA): Himmelblau auf Nachtblau 8,9; Weiß auf Rot 5,2.
 export const COLORS = {
-  egyptianBlue: "#03203D",
-  stoneBlue: "#639CC5",
-  scarlet: "#EB2F33",
+  night: "#011730", // Grundfläche
+  card: "#04213E", // Karten
+  sky: "#55C2F7", // zweite Hauptfarbe
+  red: "#D61C26", // Akzent
+  redText: "#FF8A80", // Rot als kleine Schrift auf Nachtblau
 } as const;
 
+// Geplante Domain, noch nicht gekauft. Nirgends fest in Texte schreiben, nur von hier lesen.
+export const PLANNED_DOMAIN = "bubbelgum.social";
+
 // Öffentliche Adresse der Marketing-Seite (für canonical/hreflang/Open Graph), ohne Schrägstrich am Ende.
-// Beim Build über SITE_URL überschreibbar, z. B. https://ninoborn1-stack.github.io/creative-connect-demo
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://bubblegum.example").replace(/\/+$/, ""); // PLATZHALTER-Domain
+// Beim Build über NEXT_PUBLIC_SITE_URL gesetzt (GitHub Pages: https://ninoborn1-stack.github.io/creative-connect-demo).
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || `https://${PLANNED_DOMAIN}`).replace(/\/+$/, "");
 
 // Externe Ziele. Leer = noch nicht verfügbar: Store-Buttons führen dann zur Warteliste („Bald verfügbar“),
 // es gibt keine toten Links. Sobald eine URL eingetragen ist, zeigt die Seite den echten Link.
 export const LINKS = {
   appStore: "", // PLATZHALTER, z. B. "https://apps.apple.com/app/id…"
   playStore: "", // PLATZHALTER, z. B. "https://play.google.com/store/apps/details?id=…"
-  webApp: "", // PLATZHALTER, Web-App aus dem Monorepo
-  apply: "", // PLATZHALTER, Bewerbung in der App; leer = Warteliste
+  webApp: "https://bubblegum-app-mu.vercel.app", // Web-App (Beta, nur mit Einladung)
+  apply: "", // Bewerbung im Web; leer = Warteliste
 } as const;
 
 // Formulare über Brevo (Free-Plan, Double-Opt-in), je Formular und Sprache eine eigene Brevo-Formular-Adresse.

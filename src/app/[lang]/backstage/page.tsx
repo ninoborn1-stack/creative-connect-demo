@@ -22,9 +22,9 @@ export default async function BackstagePage({ params }: PageProps<"/[lang]/backs
     <div className="bg-[var(--ink)] text-[var(--bone)]">
       {/* Hero: „Fünf Swipes, live“ vor der Nachtstadt */}
       <BackstageHero lang={lang} t={d}>
-          <p className="meta flex items-center gap-3 text-[var(--stone)]"><Lock className="size-4" aria-hidden />{t.eyebrow}</p>
+          <p className="meta flex items-center gap-3 text-[var(--sky)]"><Lock className="size-4" aria-hidden />{t.eyebrow}</p>
           <h1 id="bs-title" className="poster mt-6 text-[clamp(2.6rem,9vw,8rem)] md:text-[clamp(2.6rem,7vw,5rem)] lg:text-[clamp(2.6rem,3.6vw,4.6rem)]"><Accent text={t.title} /></h1>
-          <p className="meta mt-4 text-[var(--stone)]">{t.atMost}</p>
+          <p className="meta mt-4 text-[var(--sky)]">{t.atMost}</p>
           <p className="mt-6 max-w-[52ch] text-lg text-white/80">{t.text}</p>
           <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-white/15 pt-6">
             <a href="#bewerben" className="meta inline-flex h-12 items-center gap-2 border border-white/40 px-5 whitespace-nowrap transition-colors hover:bg-white hover:text-[var(--ink)]">
@@ -39,7 +39,7 @@ export default async function BackstagePage({ params }: PageProps<"/[lang]/backs
         <ol className="mt-12 grid border-t border-white/15 md:grid-cols-3">
           {t.steps.map((s, i) => (
             <li key={s.title} className="border-b border-white/15 py-8 md:border-r md:border-b-0 md:px-8 md:first:pl-0 md:last:border-r-0">
-              <span className="poster text-6xl text-[var(--stone)]">{i + 1}</span>
+              <span className="poster text-6xl text-[var(--sky)]">{i + 1}</span>
               <h3 className="mt-6 text-2xl font-semibold tracking-tight">{s.title}</h3>
               <p className="mt-2 text-white/70">{s.text}</p>
             </li>
@@ -60,11 +60,11 @@ export default async function BackstagePage({ params }: PageProps<"/[lang]/backs
       </section>
 
       <section aria-labelledby="bs-for" className="gutter border-t border-white/10 py-16 sm:py-20">
-        <h2 id="bs-for" className="meta text-[var(--stone)]">{t.forTitle}</h2>
+        <h2 id="bs-for" className="meta text-[var(--sky)]">{t.forTitle}</h2>
         <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
           {t.for.map((w, i) => (
             <li key={w} className="poster text-[clamp(1.4rem,4.6vw,4rem)] whitespace-nowrap min-[400px]:text-[clamp(1.8rem,4.6vw,4rem)]">
-              {w}{i < t.for.length - 1 && <span aria-hidden className="ml-6 text-primary">·</span>}
+              {w}{i < t.for.length - 1 && <span aria-hidden className="ml-6 text-[var(--sky)]">·</span>}
             </li>
           ))}
         </ul>

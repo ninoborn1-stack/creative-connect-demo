@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Archivo, Geist_Mono, Instrument_Serif, Inter } from "next/font/google";
-import { APP_NAME, COLORS, LEGAL, SITE_URL } from "@/lib/brand";
+import { APP_FULL, COLORS, LEGAL, SITE_URL } from "@/lib/brand";
 import { getDict, hasLocale, staticLangParams } from "@/lib/i18n";
 import { asset } from "@/lib/asset";
 import { Header } from "@/components/site/header";
@@ -26,17 +26,17 @@ export const dynamicParams = false;
 export const generateStaticParams = staticLangParams;
 
 // viewportFit cover: Seite nutzt die ganze Fläche, Abstände zu Notch und Home-Leiste über env(safe-area-inset-*)
-export const viewport: Viewport = { themeColor: COLORS.egyptianBlue, colorScheme: "dark", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: COLORS.night, colorScheme: "dark", viewportFit: "cover" };
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const t = getDict(lang);
   return {
-    title: { default: t.meta.title, template: `%s | ${APP_NAME}` },
+    title: { default: t.meta.title, template: `%s | ${APP_FULL}` },
     description: t.meta.description,
     icons: {
-      icon: [{ url: asset("/icons/icon.svg"), type: "image/svg+xml" }, { url: asset("/icons/favicon-32.png"), sizes: "32x32", type: "image/png" }],
+      icon: [{ url: asset("/icons/favicon-32.png"), sizes: "32x32", type: "image/png" }, { url: asset("/icons/favicon-64.png"), sizes: "64x64", type: "image/png" }, { url: asset("/icons/icon-192.png"), sizes: "192x192", type: "image/png" }],
       apple: asset("/icons/apple-touch-icon.png"),
     },
   };
@@ -47,9 +47,9 @@ function jsonLd(lang: "de" | "en", description: string) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Organization", name: LEGAL.company, url: SITE_URL, logo: `${SITE_URL}/icons/icon-512.png`, email: LEGAL.email },
+      { "@type": "Organization", name: LEGAL.company, url: SITE_URL, logo: `${SITE_URL}/icons/icon-512.png`, brand: APP_FULL, email: LEGAL.email },
       {
-        "@type": "MobileApplication", name: APP_NAME, url: `${SITE_URL}/${lang}/`, description, inLanguage: lang,
+        "@type": "MobileApplication", name: APP_FULL, url: `${SITE_URL}/${lang}/`, description, inLanguage: lang,
         applicationCategory: "SocialNetworkingApplication", operatingSystem: "iOS, Android, Web",
         offers: { "@type": "Offer", price: "0", priceCurrency: "EUR", availability: "https://schema.org/PreOrder" },
         publisher: { "@type": "Organization", name: LEGAL.company },
@@ -66,7 +66,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     <html lang={lang} suppressHydrationWarning className={`dark ${inter.variable} ${poster.variable} ${mono.variable} ${serif.variable} antialiased`}>
       <body className="site flex min-h-dvh flex-col">
         <script dangerouslySetInnerHTML={{ __html: MOTION_INIT }} />
-        <Header lang={lang} t={t.nav} />
+        <Header lang={lang} t={t.nav} webApp={t.stores.webBeta} />
         <main id="inhalt" className="flex-1">{children}</main>
         <Footer lang={lang} t={t} />
         <RevealObserver />

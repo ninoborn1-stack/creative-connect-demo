@@ -38,8 +38,8 @@
 /* ---------- Hero ---------- */
 .sc-grid {
   background-image:
-    linear-gradient(color-mix(in oklch, var(--stone) 10%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklch, var(--stone) 10%, transparent) 1px, transparent 1px);
+    linear-gradient(color-mix(in oklch, var(--sky) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklch, var(--sky) 10%, transparent) 1px, transparent 1px);
   background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(ellipse 70% 80% at 75% 45%, black, transparent 75%);
   mask-image: radial-gradient(ellipse 70% 80% at 75% 45%, black, transparent 75%);
@@ -52,7 +52,7 @@
 /* Stone-Blue-Licht von hinten oben */
 .sc-hero-light {
   position: absolute; left: 50%; top: 28%; z-index: -1; width: 170%; aspect-ratio: 1; translate: -50% -50%; pointer-events: none;
-  background: radial-gradient(closest-side, color-mix(in oklch, var(--stone) 58%, transparent), color-mix(in oklch, var(--stone) 18%, transparent) 45%, transparent 72%);
+  background: radial-gradient(closest-side, color-mix(in oklch, var(--sky) 58%, transparent), color-mix(in oklch, var(--sky) 18%, transparent) 45%, transparent 72%);
 }
 /* Eine gemeinsame 3D-Szene: Maus dreht alles zusammen, ohne Maus schwebt die Szene */
 .sc-hero-scene { width: fit-content; margin-inline: auto; perspective: 1600px; }
@@ -141,18 +141,18 @@
 .sc-bs-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .sc-bs-cone {
   position: absolute; left: 66%; top: 0; width: 520px; height: 100%; translate: -50% 0;
-  background: linear-gradient(to bottom, color-mix(in oklch, var(--stone) 26%, transparent), transparent 85%);
+  background: linear-gradient(to bottom, color-mix(in oklch, var(--sky) 26%, transparent), transparent 85%);
   clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); opacity: 0.55;
 }
-.sc-bs-map { position: absolute; inset: auto 0 0; width: 100%; height: 72%; -webkit-mask-image: linear-gradient(90deg, transparent 30%, black 55%); mask-image: linear-gradient(90deg, transparent 30%, black 55%); fill: none; stroke: color-mix(in oklch, var(--stone) 13%, transparent); stroke-width: 1; }
+.sc-bs-map { position: absolute; inset: auto 0 0; width: 100%; height: 72%; -webkit-mask-image: linear-gradient(90deg, transparent 30%, black 55%); mask-image: linear-gradient(90deg, transparent 30%, black 55%); fill: none; stroke: color-mix(in oklch, var(--sky) 13%, transparent); stroke-width: 1; }
 .sc-bs-map path, .sc-bs-sky path { vector-effect: non-scaling-stroke; }
-.sc-bs-sky { position: absolute; inset: auto 0 0; width: 100%; height: 130px; fill: oklch(0.065 0.02 253); stroke: color-mix(in oklch, var(--stone) 42%, transparent); stroke-width: 1.2; }
-.sc-bs-dots i { position: absolute; width: 5px; height: 5px; border-radius: 99px; translate: -50% -50%; background: var(--stone); opacity: 0.22; }
+.sc-bs-sky { position: absolute; inset: auto 0 0; width: 100%; height: 130px; fill: oklch(0.065 0.02 253); stroke: color-mix(in oklch, var(--sky) 42%, transparent); stroke-width: 1.2; }
+.sc-bs-dots i { position: absolute; width: 5px; height: 5px; border-radius: 99px; translate: -50% -50%; background: var(--sky); opacity: 0.22; }
 :root:not([data-motion="reduce"]) .sc-bs[data-live] .sc-bs-dots i { animation: sc-bs-glim 5s ease-in-out calc(var(--i) * -0.77s) infinite; }
-@keyframes sc-bs-glim { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.75; box-shadow: 0 0 10px 2px color-mix(in oklch, var(--stone) 60%, transparent); } }
+@keyframes sc-bs-glim { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.75; box-shadow: 0 0 10px 2px color-mix(in oklch, var(--sky) 60%, transparent); } }
 .sc-bs-dots i.is-session { transition: background-color 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease; }
 .sc-bs:is([data-done], :not([data-live])) .sc-bs-dots i.is-session { opacity: 1; width: 9px; height: 9px; background: var(--primary); box-shadow: 0 0 0 6px color-mix(in oklch, var(--primary) 25%, transparent), 0 0 26px 6px color-mix(in oklch, var(--primary) 55%, transparent); animation: none; }
-.sc-bs-pulse { position: absolute; inset: auto 0 0; height: 260px; opacity: 0; background: radial-gradient(60% 100% at 50% 100%, color-mix(in oklch, var(--stone) 40%, transparent), transparent 70%); }
+.sc-bs-pulse { position: absolute; inset: auto 0 0; height: 260px; opacity: 0; background: radial-gradient(60% 100% at 50% 100%, color-mix(in oklch, var(--sky) 40%, transparent), transparent 70%); }
 :root:not([data-motion="reduce"]) .sc-bs[data-done] .sc-bs-pulse { animation: sc-bs-pulse 1.6s ease-out both; }
 @keyframes sc-bs-pulse { 20% { opacity: 1; } to { opacity: 0; } }
 /* Bühne: Handy und Zähler nebeneinander */
@@ -166,8 +166,8 @@
 :root:not([data-motion="reduce"]) .sc-bs[data-live] .sc-bs-n-live { animation: sc-bs-roll 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
 @keyframes sc-bs-roll { from { opacity: 0; transform: translateY(24px); } }
 .sc-bs-bar { display: flex; gap: 5px; margin-top: 0.25rem; }
-.sc-bs-bar i { width: 16px; height: 4px; border-radius: 2px; background: color-mix(in oklch, var(--stone) 22%, transparent); transition: background-color 0.3s ease; }
-.sc-bs-bar i[data-on], .sc-bs:not([data-live]) .sc-bs-bar i[data-in] { background: var(--stone); }
+.sc-bs-bar i { width: 16px; height: 4px; border-radius: 2px; background: color-mix(in oklch, var(--sky) 22%, transparent); transition: background-color 0.3s ease; }
+.sc-bs-bar i[data-on], .sc-bs:not([data-live]) .sc-bs-bar i[data-in] { background: var(--sky); }
 .sc-bs:is([data-done], :not([data-live])) .sc-bs-bar i[data-hit] { background: var(--primary); }
 .sc-bs-scene { perspective: 1500px; }
 .sc-bs-tilt { position: relative; transform-style: preserve-3d; transform: rotateY(calc(-14deg + var(--mx, 0) * 8deg)) rotateX(calc(5deg - var(--my, 0) * 5deg)); }
@@ -177,12 +177,12 @@
 .sc-bs-deck { position: relative; flex: 1; margin-top: 14px; }
 .sc-bs-card {
   position: absolute; inset: 0; overflow: hidden; border-radius: 14px; background: oklch(0.17 0.04 253);
-  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--stone) 25%, transparent), 0 18px 30px -16px rgb(0 0 0 / 0.8);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--sky) 25%, transparent), 0 18px 30px -16px rgb(0 0 0 / 0.8);
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
 }
 .sc-bs-card[data-state="wait"] { opacity: 0; transform: translateY(26px); }
 .sc-bs-card[data-state="out"] { opacity: 0; transform: translateX(115%) rotate(12deg); }
-.sc-bs-like { position: absolute; top: 10px; right: 10px; display: grid; width: 30px; height: 30px; place-items: center; border-radius: 99px; background: var(--stone); color: var(--ink); opacity: 0; transition: opacity 0.2s ease; }
+.sc-bs-like { position: absolute; top: 10px; right: 10px; display: grid; width: 30px; height: 30px; place-items: center; border-radius: 99px; background: var(--sky); color: var(--ink); opacity: 0; transition: opacity 0.2s ease; }
 .sc-bs-card:is([data-state="out"], [data-state="liked"]) .sc-bs-like { opacity: 1; }
 .sc-bs:not([data-live]) .sc-bs-card { opacity: 0; transform: none; }
 .sc-bs:not([data-live]) .sc-bs-card[data-found] { opacity: 1; }
@@ -235,7 +235,7 @@
 .sc-layers-stage::before, .sc-layers-stage::after { content: ""; position: absolute; z-index: -1; pointer-events: none; translate: -50% -50%; }
 .sc-layers-stage::before {
   left: 50%; top: 42%; width: min(1100px, 120%); aspect-ratio: 1.6;
-  background: radial-gradient(closest-side, color-mix(in oklch, var(--stone) 34%, transparent), color-mix(in oklch, var(--stone) 10%, transparent) 50%, transparent 78%);
+  background: radial-gradient(closest-side, color-mix(in oklch, var(--sky) 34%, transparent), color-mix(in oklch, var(--sky) 10%, transparent) 50%, transparent 78%);
 }
 .sc-layers-stage::after { left: 50%; top: 80%; width: 760px; height: 90px; background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent); }
 /* Ohne Maus: sanftes Schweben der ganzen Bühne (Labels schweben mit, bleiben also an den Tafeln) */
@@ -278,7 +278,7 @@
 .sc-plate {
   position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 14px 14px 14px 48px; overflow: hidden;
   border-radius: 22px; color: var(--bone);
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.07), transparent 42%), color-mix(in oklch, var(--ink) 94%, var(--stone));
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.07), transparent 42%), color-mix(in oklch, var(--ink) 94%, var(--sky));
   box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--bone) 18%, transparent), inset 0 1px 0 color-mix(in oklch, white 14%, transparent), 0 24px 48px -20px rgb(0 0 0 / 0.65);
   backface-visibility: hidden; transition: box-shadow 0.8s cubic-bezier(0.65, 0, 0.35, 1);
 }
@@ -286,30 +286,30 @@
 .sc-plate::before { content: ""; position: absolute; inset: 0; z-index: 5; border-radius: inherit; pointer-events: none; background: var(--ink); opacity: 0; transition: opacity 0.6s ease; }
 .sc-plate::after {
   content: ""; position: absolute; inset: 0; z-index: 6; border-radius: inherit; pointer-events: none; opacity: 0;
-  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--stone) 80%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--sky) 80%, transparent);
 }
 .sc-plate--glass { background: linear-gradient(135deg, rgb(255 255 255 / 0.07), transparent 42%), color-mix(in oklch, var(--ink) 80%, black); }
 .sc-fc-head { display: flex; height: 16px; flex: none; align-items: center; justify-content: flex-end; margin: 0; font-size: 0.6rem; color: color-mix(in oklch, var(--bone) 70%, transparent); }
 /* Rücken links: Nummer oben, feine Linie bis unten; die Inhalte beginnen rechts davon (bei hinteren Tafeln liegt
    genau dieser Streifen hinter der Tafel davor) */
-.sc-fc-head span:first-child { position: absolute; left: 14px; top: 14px; display: grid; width: 14px; height: 16px; place-items: center; color: var(--stone); }
-.sc-plate > .sc-fc-head::after { content: ""; position: absolute; left: 20px; top: 40px; bottom: 14px; width: 1px; background: color-mix(in oklch, var(--stone) 30%, transparent); }
+.sc-fc-head span:first-child { position: absolute; left: 14px; top: 14px; display: grid; width: 14px; height: 16px; place-items: center; color: var(--sky); }
+.sc-plate > .sc-fc-head::after { content: ""; position: absolute; left: 20px; top: 40px; bottom: 14px; width: 1px; background: color-mix(in oklch, var(--sky) 30%, transparent); }
 .sc-fc-box {
   position: relative; display: flex; align-items: center; gap: 10px; padding: 10px; overflow: hidden; border-radius: 14px;
-  background: oklch(0.24 0.05 253); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--stone) 28%, transparent); color: var(--bone);
+  background: oklch(0.24 0.05 253); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--sky) 28%, transparent); color: var(--bone);
 }
 .sc-fc-row { min-height: 60px; flex: none; }
 .sc-fc-city { margin: 4px 0 0; font-size: 2rem; line-height: 1; }
-.sc-fc-map {
-  position: relative; flex: 1; border-radius: 14px;
-  background:
-    linear-gradient(color-mix(in oklch, var(--stone) 20%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, color-mix(in oklch, var(--stone) 20%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
-    oklch(0.13 0.04 253);
-  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--stone) 28%, transparent);
-}
+/* Stadt und Umkreis (die App hat keine Kartenansicht): Orte mit Entfernung, Punkte wie kleine Bubbles */
+.sc-fc-near { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; margin: 0; padding: 10px; list-style: none; border-radius: 14px;
+  background: radial-gradient(120% 90% at 20% 0%, color-mix(in oklch, var(--sky) 14%, transparent), transparent 70%), oklch(0.13 0.04 253);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--sky) 28%, transparent); }
+.sc-fc-near li { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 0.72rem; color: var(--bone); }
+.sc-fc-near li b { margin-left: auto; font: 500 0.6rem/1 var(--font-mono), monospace; letter-spacing: .08em; color: var(--sky); white-space: nowrap; }
+.sc-fc-near .sc-ly-pin { position: relative; translate: none; flex: none; width: 10px; height: 10px; }
+.sc-fc-radius { align-self: flex-start; padding: 4px 10px 4px 6px; border-radius: 99px; background: color-mix(in oklch, var(--sky) 16%, transparent); font: 500 0.58rem/1 var(--font-mono), monospace !important; letter-spacing: .1em; text-transform: uppercase; }
 .sc-ly-pin { position: absolute; width: 14px; height: 14px; border-radius: 99px; translate: -50% -50%; background: var(--primary); box-shadow: 0 0 0 5px color-mix(in oklch, var(--primary) 30%, transparent), 0 0 20px 3px color-mix(in oklch, var(--primary) 45%, transparent); }
-.sc-ly-pin:nth-of-type(odd) { background: var(--stone); box-shadow: 0 0 0 5px color-mix(in oklch, var(--stone) 30%, transparent), 0 0 20px 3px color-mix(in oklch, var(--stone) 45%, transparent); }
+.sc-ly-pin:nth-of-type(odd), .sc-fc-near li:nth-child(odd) .sc-ly-pin { background: var(--sky); box-shadow: 0 0 0 5px color-mix(in oklch, var(--sky) 30%, transparent), 0 0 20px 3px color-mix(in oklch, var(--sky) 45%, transparent); }
 .sc-fc-tabs { display: flex; height: 22px; flex: none; justify-content: space-between; padding-inline: 4px; }
 .sc-fc-tabs span { width: 22px; height: 22px; border-radius: 7px; background: color-mix(in oklch, var(--bone) 16%, transparent); }
 .sc-fc-tabs span:first-child { background: var(--primary); }
@@ -331,16 +331,16 @@
 .sc-fc-chip--hot { background: var(--primary); color: var(--primary-foreground); }
 .sc-fc-match { flex: 1; flex-direction: column; justify-content: center; gap: 12px; text-align: center; }
 .sc-ly-typing { display: inline-flex; flex: none; gap: 3px; margin-left: auto; }
-.sc-ly-typing i { width: 5px; height: 5px; border-radius: 99px; background: var(--stone); }
+.sc-ly-typing i { width: 5px; height: 5px; border-radius: 99px; background: var(--sky); }
 :root:not([data-motion="reduce"]) .sc-ly-typing i { animation: sc-dot 1s ease-in-out infinite; }
 .sc-ly-typing i:nth-child(2) { animation-delay: 0.15s; }
 .sc-ly-typing i:nth-child(3) { animation-delay: 0.3s; }
 @keyframes sc-dot { 50% { transform: translateY(-3px); opacity: 0.5; } }
 .sc-fc-backstage { flex: 1; flex-direction: column; align-items: flex-end; justify-content: flex-end; gap: 8px; padding: 14px; text-align: right; background: oklch(0.12 0.03 253); }
-.sc-fc-backstage:hover { box-shadow: inset 0 0 0 1px var(--stone); }
+.sc-fc-backstage:hover { box-shadow: inset 0 0 0 1px var(--sky); }
 .sc-lock { position: relative; width: 24px; height: 28px; margin-bottom: auto; }
-.sc-lock i { position: absolute; inset: auto 0 0; height: 16px; border-radius: 4px; background: var(--stone); }
-.sc-lock b { position: absolute; left: 5px; right: 5px; top: 0; height: 16px; border: 3px solid var(--stone); border-bottom: 0; border-radius: 10px 10px 0 0; transform-origin: right bottom; }
+.sc-lock i { position: absolute; inset: auto 0 0; height: 16px; border-radius: 4px; background: var(--sky); }
+.sc-lock b { position: absolute; left: 5px; right: 5px; top: 0; height: 16px; border: 3px solid var(--sky); border-bottom: 0; border-radius: 10px 10px 0 0; transform-origin: right bottom; }
 
 /* Labels: flach über der Szene (scharfe Schrift), eine Reihe auf gemeinsamer Grundlinie (--base) in gleichem Abstand;
    jede Linie läuft senkrecht von der Unterkante ihrer Tafel (--x/--y) zur Grundlinie. Werte setzt LayersController,
@@ -355,16 +355,16 @@
 /* Grundlinie: feine Linie über die ganze Reihe, an den Enden ausgeblendet; jede Hinweislinie endet auf ihr */
 .sc-layer-labels::before {
   content: ""; position: absolute; left: var(--x0); top: var(--base); width: calc(var(--x1) - var(--x0)); height: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--stone) 40%, transparent) 12%, color-mix(in oklch, var(--stone) 40%, transparent) 88%, transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--sky) 40%, transparent) 12%, color-mix(in oklch, var(--sky) 40%, transparent) 88%, transparent);
 }
-.sc-layer-line { position: absolute; left: 0; top: 0; width: 1px; height: calc(var(--base) - var(--y)); background: color-mix(in oklch, var(--stone) 75%, transparent); transform-origin: top; }
-.sc-layer-line::before { content: ""; position: absolute; left: -3px; top: -3px; width: 7px; height: 7px; border-radius: 99px; background: var(--stone); transition: background-color 0.6s ease, box-shadow 0.6s ease; }
-.sc-layer-line::after { content: ""; position: absolute; left: -2px; bottom: -2px; width: 5px; height: 5px; border-radius: 99px; background: color-mix(in oklch, var(--stone) 75%, transparent); }
+.sc-layer-line { position: absolute; left: 0; top: 0; width: 1px; height: calc(var(--base) - var(--y)); background: color-mix(in oklch, var(--sky) 75%, transparent); transform-origin: top; }
+.sc-layer-line::before { content: ""; position: absolute; left: -3px; top: -3px; width: 7px; height: 7px; border-radius: 99px; background: var(--sky); transition: background-color 0.6s ease, box-shadow 0.6s ease; }
+.sc-layer-line::after { content: ""; position: absolute; left: -2px; bottom: -2px; width: 5px; height: 5px; border-radius: 99px; background: color-mix(in oklch, var(--sky) 75%, transparent); }
 .sc-layer-tag {
   position: absolute; left: calc(var(--w) / -2); top: calc(var(--base) - var(--y) + 14px); display: grid; gap: 4px; width: var(--w);
   text-align: center; font-size: 0.85rem; font-weight: 600; line-height: 1.25; color: var(--bone);
 }
-.sc-layer-tag b { font-size: 0.66rem; font-weight: 400; color: var(--stone); transition: color 0.6s ease; }
+.sc-layer-tag b { font-size: 0.66rem; font-weight: 400; color: var(--sky); transition: color 0.6s ease; }
 /* Beschreibung: immer genau eine sichtbar. Alle liegen absolut übereinander in einem Container fester Höhe; beim Wechsel
    verschwindet die alte sofort, die neue blendet weich auf (ab 55 % Deckkraft: nie zwei, nie keine). Vor dem ersten
    Hervorheben: Ebene 1. */
@@ -433,7 +433,7 @@
   .sc-layer-labels { display: none; }
   .sc-layers-list { display: grid; gap: 0.6rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
   .sc-layers-list li { display: flex; gap: 0.75rem; font-size: 1rem; color: color-mix(in oklch, var(--bone) 80%, transparent); }
-  .sc-layers-list b { position: relative; flex: none; color: var(--stone); }
+  .sc-layers-list b { position: relative; flex: none; color: var(--sky); }
   .sc-layers-list strong { color: var(--bone); font-weight: 600; }
 }
 /* Ohne Bewegung: offen und still */
@@ -444,7 +444,7 @@
 .sc-try { display: grid; justify-items: center; gap: 2rem; }
 .sc-try-hints { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; max-width: 30rem; }
 .sc-try-hints li { color: color-mix(in oklch, var(--foreground) 80%, transparent); font-size: 0.95rem; }
-.sc-try-hints li::before { content: "→ "; color: var(--stone); }
+.sc-try-hints li::before { content: "→ "; color: var(--sky); }
 .sc-try-hints i { display: none; }
 .sc-try-hints[data-side="left"] { order: 2; }
 .sc-try-hints[data-side="right"] { order: 3; }
@@ -456,8 +456,8 @@
   .sc-try-hints[data-side="left"] li { justify-content: flex-end; text-align: right; padding-left: 10%; }
   .sc-try-hints[data-side="right"] li { padding-right: 10%; }
   .sc-try-hints span { max-width: 17rem; }
-  .sc-try-hints i { position: relative; display: block; flex: 1 1 3rem; max-width: 9rem; min-width: 3rem; height: 1px; background: color-mix(in oklch, var(--stone) 60%, transparent); }
-  .sc-try-hints i::after { content: ""; position: absolute; top: -3px; width: 7px; height: 7px; border-radius: 99px; background: var(--stone); }
+  .sc-try-hints i { position: relative; display: block; flex: 1 1 3rem; max-width: 9rem; min-width: 3rem; height: 1px; background: color-mix(in oklch, var(--sky) 60%, transparent); }
+  .sc-try-hints i::after { content: ""; position: absolute; top: -3px; width: 7px; height: 7px; border-radius: 99px; background: var(--sky); }
   .sc-try-hints[data-side="left"] i::after { right: 0; }
   .sc-try-hints[data-side="right"] i::after { left: 0; }
   .sc-try-phone { padding-inline: 1.5rem; }
@@ -474,10 +474,10 @@
   box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.7);
   transition: translate 0.35s ease, box-shadow 0.35s ease;
 }
-.sc-city-card:hover { translate: 0 -5px; box-shadow: 0 28px 50px -24px color-mix(in oklch, var(--stone) 55%, transparent); }
+.sc-city-card:hover { translate: 0 -5px; box-shadow: 0 28px 50px -24px color-mix(in oklch, var(--sky) 55%, transparent); }
 .sc-city-moment {
   display: inline-flex; align-items: center; gap: 0.5rem; margin: 0; padding: 0.6rem 1rem; border-radius: 99px; white-space: nowrap;
-  font-size: 0.85rem; color: var(--bone); border: 1px solid color-mix(in oklch, var(--stone) 35%, transparent); background: color-mix(in oklch, var(--ink) 70%, transparent);
+  font-size: 0.85rem; color: var(--bone); border: 1px solid color-mix(in oklch, var(--sky) 35%, transparent); background: color-mix(in oklch, var(--ink) 70%, transparent);
 }
 :root[data-motion="reduce"] .sc-city .marquee { animation: none; }
 :root[data-motion="reduce"] .sc-city .marquee > ul + ul { display: none; }
@@ -498,15 +498,15 @@
 }
 :root[data-motion="reduce"] .sc-panel-item { transform: none; opacity: 1; }
 .sc-panel { display: block; height: 100%; border-radius: 1.6rem; outline-offset: 4px; transition: transform 0.35s ease, box-shadow 0.35s ease; }
-.sc-panel:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -30px color-mix(in oklch, var(--stone) 60%, transparent); }
+.sc-panel:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -30px color-mix(in oklch, var(--sky) 60%, transparent); }
 .sc-panel-inner {
   container-type: inline-size; position: relative; height: 100%; overflow: hidden; border-radius: 1.6rem; color: var(--bone);
   border: 1px solid color-mix(in oklch, var(--bone) 10%, transparent);
-  background: linear-gradient(180deg, oklch(0.16 0.05 253), color-mix(in oklch, var(--stone) 48%, oklch(0.16 0.05 253)));
+  background: linear-gradient(180deg, oklch(0.16 0.05 253), color-mix(in oklch, var(--sky) 48%, oklch(0.16 0.05 253)));
 }
 .sc-panel-inner[data-variant="events"] { background: radial-gradient(70% 45% at 50% 62%, color-mix(in oklch, var(--primary) 42%, transparent), transparent 75%), linear-gradient(180deg, oklch(0.15 0.05 253), oklch(0.2 0.06 253)); }
-.sc-panel-inner[data-variant="music"] { background: linear-gradient(180deg, color-mix(in oklch, var(--stone) 38%, oklch(0.16 0.05 253)), oklch(0.15 0.05 253)); }
-.sc-panel-inner[data-variant="backstage"] { background: linear-gradient(180deg, oklch(0.1 0.03 253), color-mix(in oklch, var(--stone) 28%, oklch(0.1 0.03 253))); }
+.sc-panel-inner[data-variant="music"] { background: linear-gradient(180deg, color-mix(in oklch, var(--sky) 38%, oklch(0.16 0.05 253)), oklch(0.15 0.05 253)); }
+.sc-panel-inner[data-variant="backstage"] { background: linear-gradient(180deg, oklch(0.1 0.03 253), color-mix(in oklch, var(--sky) 28%, oklch(0.1 0.03 253))); }
 .sc-panel-title {
   position: absolute; top: 7cqi; left: 8cqi; right: 8cqi; z-index: 2;
   font-family: var(--font-poster), sans-serif; font-variation-settings: "wdth" 62; font-weight: 850; text-transform: uppercase;
@@ -527,12 +527,11 @@
 @media (min-width: 1024px) { .sc-panel-item { width: var(--pwid); } }
 
 /* ---------- Footer-Schriftzug ---------- */
-.sc-wordmark { position: relative; height: 15.5vw; overflow: hidden; background: oklch(0.135 0.045 253); }
-.sc-wordmark-text {
-  margin: 0; text-align: center; white-space: nowrap; line-height: 1;
-  font-family: var(--font-serif), Georgia, serif; font-style: italic; font-size: 25vw; letter-spacing: -0.02em;
-  background: linear-gradient(180deg, color-mix(in oklch, var(--stone) 30%, var(--ink)), var(--ink) 70%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+.sc-wordmark { position: relative; height: 17vw; overflow: hidden; background: oklch(0.135 0.045 253); display: flex; justify-content: center; }
+/* Schriftzug aus dem Logo, unten angeschnitten, weiches Himmelblau-Licht dahinter */
+.sc-wordmark::before { content: ""; position: absolute; inset: 20% 10% -60%; background: radial-gradient(closest-side, color-mix(in oklch, var(--sky) 22%, transparent), transparent); pointer-events: none; }
+.sc-wordmark-img {
+  position: relative; width: 88vw; height: auto; margin-top: 2.5vw; opacity: .92;
   transform: translateY(calc((1 - var(--p)) * 22%));
 }
 
@@ -565,4 +564,4 @@
   .sc-glass--blur { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in oklch, var(--ink) 90%, transparent); }
 }
 /* Explosionsansicht mobil: Link zu Backstage in der Liste (die 3D-Szene ist dort klein) */
-.sc-layers-list a { display: inline-flex; min-height: 2.75rem; align-items: center; gap: 0.35rem; color: var(--stone); text-decoration: underline; text-underline-offset: 4px; }
+.sc-layers-list a { display: inline-flex; min-height: 2.75rem; align-items: center; gap: 0.35rem; color: var(--sky); text-decoration: underline; text-underline-offset: 4px; }

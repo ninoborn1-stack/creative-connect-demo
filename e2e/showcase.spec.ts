@@ -73,7 +73,7 @@ test("Akzentwörter: kursives Serif, höchstens eins je Überschrift", async ({ 
   await page.goto("de/");
   // Startseiten-Hero ohne Akzentwort: Plakat-Überschrift mit „die Szene.“ in Scarlet
   await expect(page.locator("h1 em.accent")).toHaveCount(0);
-  await expect(page.locator("#hero-title .text-primary")).toHaveText("die Szene.");
+  await expect(page.locator("#hero-title > span")).toHaveText("die Szene.");
   await expect(page.locator("#space-title em.accent")).toHaveText("braucht");
   await expect(page.locator("#space-title em.accent")).toHaveCSS("font-style", "italic");
   const counts = await page.evaluate(() => [...document.querySelectorAll("h1, h2, h3")].map((h) => h.querySelectorAll("em.accent").length));

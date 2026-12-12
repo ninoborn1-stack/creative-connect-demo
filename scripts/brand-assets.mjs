@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Erzeugt Favicon, App-Icons und Social-Share-Bilder (Open Graph/Twitter) im Bubblegum-Design als PNG/SVG
-// nach public/icons und public/og. Die Dateien sind versioniert, nach einer Namens- oder Farbänderung
-// in src/lib/brand.ts einmal neu erzeugen: pnpm brand-assets
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+// Erzeugt alle Logo-Varianten, Favicon, App-Icons und Social-Share-Bilder (Open Graph) aus dem Logo.
+// Quelle: public/brand/logo-bubbelgum-social-original.webp, das App-Icon aus der App (assets/brand/app-icon-*.png) (Original, wie geliefert) und die daraus
+// freigestellten PNGs in assets/brand (B, Schriftzug, B plus Schriftzug; dieselben wie in der App).
+// Ergebnis in public/brand, public/icons und public/og, versioniert. Nach neuem Logo oder neuen Farben: pnpm brand-assets
+import { mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -10,39 +11,66 @@ import sharp from "sharp";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const brand = readFileSync(path.join(ROOT, "src/lib/brand.ts"), "utf8");
 const pick = (re, fallback) => brand.match(re)?.[1] ?? fallback;
-const NAME = pick(/APP_NAME = "([^"]+)"/, "Bubblegum");
-const BLUE = pick(/egyptianBlue: "([^"]+)"/, "#03203D");
-const STONE = pick(/stoneBlue: "([^"]+)"/, "#639CC5");
-const RED = pick(/scarlet: "([^"]+)"/, "#EB2F33");
-const INK = "#000F26";
+const NIGHT = pick(/night: "([^"]+)"/, "#011730");
+const SKY = pick(/sky: "([^"]+)"/, "#55C2F7");
+const RED = pick(/red: "([^"]+)"/, "#D61C26");
 const BONE = "#EFF4F8";
+const src = (f) => path.join(ROOT, "assets/brand", f);
+const out = (...p) => path.join(ROOT, "public", ...p);
+for (const d of ["brand", "icons", "og"]) mkdirSync(out(d), { recursive: true });
 
-mkdirSync(path.join(ROOT, "public/icons"), { recursive: true });
-mkdirSync(path.join(ROOT, "public/og"), { recursive: true });
-
-// Bildmarke (Platzhalter): Kaugummiblase mit Glanzpunkt auf Scarlet
-const icon = (size, radius) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="${size}" height="${size}">
-  <rect width="512" height="512" rx="${radius}" fill="${RED}"/>
-  <circle cx="256" cy="256" r="150" fill="none" stroke="${BONE}" stroke-width="48"/>
-  <circle cx="206" cy="206" r="34" fill="${BONE}"/>
-</svg>`;
-writeFileSync(path.join(ROOT, "public/icons/icon.svg"), icon(512, 112));
-for (const [file, size, radius] of [["icon-192.png", 192, 112], ["icon-512.png", 512, 112], ["apple-touch-icon.png", 180, 0], ["favicon-32.png", 32, 112], ["maskable-512.png", 512, 0]]) {
-  await sharp(Buffer.from(icon(size, radius))).png().toFile(path.join(ROOT, "public/icons", file));
+// 1. Logo-Varianten für Kopfzeile, Fußzeile, Handy-Vorschau, Bestätigungsseite und 404
+const variants = [
+  ["logo-full.png", "logo-full", [240, 480, 720, 1288]], // B plus „Bubbelgum social“
+  ["wordmark.png", "wordmark", [400, 806]], // nur der Schriftzug (Fußzeile groß)
+  ["b-mark.png", "b-mark", [32, 64, 128, 256, 448]], // nur das B
+];
+for (const [file, name, widths] of variants) {
+  for (const w of widths) {
+    const img = sharp(src(file)).resize({ width: w });
+    await img.clone().webp({ quality: 88, alphaQuality: 100 }).toFile(out("brand", `${name}-${w}.webp`));
+    await img.clone().png({ compressionLevel: 9 }).toFile(out("brand", `${name}-${w}.png`));
+  }
 }
 
-// Social-Share-Bild 1200 × 630 je Sprache
+// 2. App-Icon: das B auf Dunkelblau mit breitem himmelblauem Rand, genau wie in der App
+// (Variante E aus brand/build-icons.py der App: Grund #011024, Rand 30 px in #69BBF0 auf das 449-px-B).
+// app-icon-1024.png ist pixelgleich mit brand/preview/icon-E-1024.png der App, app-icon-flat-1024.png
+// nutzt das flache B (zwei Flächen) für kleine Größen, app-icon-maskable-1024.png hat die Android-Sicherheitszone.
+async function appIcon(file, size, radius = 0) {
+  const img = sharp(src(file)).resize(size, size, { kernel: "lanczos3" });
+  if (!radius) return img.png({ compressionLevel: 9 });
+  const mask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${radius}"/></svg>`);
+  return sharp(await img.png().toBuffer()).composite([{ input: mask, blend: "dest-in" }]).png({ compressionLevel: 9 });
+}
+await (await appIcon("app-icon-1024.png", 512, 112)).toFile(out("icons", "icon-512.png"));
+await (await appIcon("app-icon-1024.png", 192, 42)).toFile(out("icons", "icon-192.png"));
+await (await appIcon("app-icon-1024.png", 180)).toFile(out("icons", "apple-touch-icon.png")); // iOS rundet selbst
+await (await appIcon("app-icon-maskable-1024.png", 512)).toFile(out("icons", "maskable-512.png"));
+await (await appIcon("app-icon-1024.png", 64, 14)).toFile(out("icons", "favicon-64.png"));
+await (await appIcon("app-icon-flat-1024.png", 32, 7)).toFile(out("icons", "favicon-32.png"));
+
+// 3. Social-Share-Bild 1200 × 630 je Sprache: Logo, Claim, Unterzeile auf Nachtblau mit weichem Himmelblau-Licht
+const LOGO_W = 620;
+const logo = await sharp(src("logo-full.png")).resize({ width: LOGO_W }).png().toBuffer();
+const ogIcon = await (await appIcon("app-icon-1024.png", 240, 54)).toBuffer();
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const og = (claim, sub) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="${INK}"/>
-  <rect x="0" y="560" width="1200" height="70" fill="${STONE}"/>
-  <rect x="80" y="86" width="18" height="18" fill="${RED}"/>
-  <text x="114" y="104" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="24" letter-spacing="4" fill="${STONE}">${sub.toUpperCase()}</text>
-  <g transform="translate(76 330) scale(0.72 1)">
-    <text font-family="'Arial Black', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="900" font-size="200" letter-spacing="-4" fill="${BONE}">${NAME.toUpperCase().slice(0, -1)}<tspan fill="${RED}">${NAME.toUpperCase().slice(-1)}</tspan></text>
-  </g>
-  <text x="80" y="440" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="54" fill="${BONE}">${claim}</text>
-  <text x="80" y="606" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="24" letter-spacing="4" fill="${BLUE}">ARTISTS · EVENTS · MUSIK · STUDIOS</text>
+  <defs>
+    <radialGradient id="g" cx="78%" cy="18%" r="70%"><stop offset="0" stop-color="${SKY}" stop-opacity=".28"/><stop offset="1" stop-color="${SKY}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="r" cx="8%" cy="100%" r="45%"><stop offset="0" stop-color="${RED}" stop-opacity=".22"/><stop offset="1" stop-color="${RED}" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="${NIGHT}"/>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <rect width="1200" height="630" fill="url(#r)"/>
+  <text x="80" y="420" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="800" font-size="62" letter-spacing="-1" fill="${BONE}">${esc(claim)}</text>
+  <text x="80" y="478" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="500" font-size="32" fill="${SKY}">${esc(sub)}</text>
+  <text x="80" y="566" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="22" letter-spacing="4" fill="${BONE}" fill-opacity=".6">ARTISTS · EVENTS · MUSIK · STUDIOS</text>
 </svg>`;
-await sharp(Buffer.from(og("Swipe dich durch die Szene.", "Die Szene, zusammengehalten."))).png().toFile(path.join(ROOT, "public/og/og-de.png"));
-await sharp(Buffer.from(og("Swipe through the scene.", "The glue of the scene."))).png().toFile(path.join(ROOT, "public/og/og-en.png"));
-console.log(`Marken-Assets für „${NAME}“ erzeugt: public/icons, public/og`);
+for (const [lang, claim, sub] of [
+  ["de", "Swipe dich durch die Szene.", "Die App, die dich nach vorne bringt."],
+  ["en", "Swipe through the scene.", "The app that moves you forward."],
+]) {
+  await sharp(Buffer.from(og(claim, sub))).composite([{ input: logo, left: 64, top: 64 }, { input: ogIcon, left: 1200 - 64 - 240, top: 64 }]).png().toFile(out("og", `og-${lang}.png`));
+}
+console.log("Marken-Assets erzeugt: public/brand, public/icons, public/og");

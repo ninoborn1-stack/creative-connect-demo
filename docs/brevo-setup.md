@@ -35,7 +35,7 @@ Ohne Authentifizierung landen die Bestätigungsmails oft im Spam.
 
 | Attribut | Typ | Werte bzw. Inhalt |
 | --- | --- | --- |
-| `ROLLE` | Text (eingerichtet) oder Kategorie | `fan`, `artist`, `producer`, `studio`, `venue`, `veranstalter`, `unternehmen`, `label` |
+| `ROLLE` | Text (eingerichtet) oder Kategorie | Warteliste: `fan`, `artist`, `studio`, `organizer`, `label`, `company`, `gallery`, `model`, `fashion_design` (die Kontotypen der App). Backstage: `artist`, `producer`, `studio`, `label` |
 | `STADT` | Text | frei |
 | `SPRACHE` | Text | `de` oder `en` |
 | `QUELLE` | Text | `warteliste` oder `backstage` |
@@ -46,7 +46,9 @@ Ohne Authentifizierung landen die Bestätigungsmails oft im Spam.
 | `EMPFOHLEN_VON` | Text | Backstage, optional |
 | `NACHRICHT` | Text | Backstage, optional, höchstens 500 Zeichen |
 
-Die Werte von `ROLLE` müssen genau so geschrieben werden, die Seite sendet sie in dieser Form. `producer` kommt nur aus der Backstage-Bewerbung.
+Die Werte von `ROLLE` müssen genau so geschrieben werden, die Seite sendet sie in dieser Form. `producer` kommt nur aus der Backstage-Bewerbung und gehört in der App zum Kontotyp `artist`.
+
+Seit Dezember 2026 sendet die Warteliste die Kontotypen der App, damit der Import in Admin > Warteliste sie direkt zuordnet. Ältere Einträge können noch die früheren Werte haben: `venue` → `studio`, `veranstalter` → `organizer`, `unternehmen` → `company`, `producer` → `artist`. Diese Zuordnung gehört in den Import der App. Weil `ROLLE` ein Textattribut ist, muss in Brevo dafür nichts geändert werden. Alte Links mit `?rolle=venue` usw. stellt die Seite automatisch auf den neuen Wert um.
 
 > Screenshot: Liste der Attribute
 

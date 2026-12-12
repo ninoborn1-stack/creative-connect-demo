@@ -4,11 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { LINKS } from "@/lib/brand";
 import { Logo } from "@/components/site/logo";
 import { href, LOCALES, switchLang, type Dict, type Locale } from "@/lib/i18n";
 
 // Sticky-Leiste mit Navigation, Sprachwechsel und Warteliste; mobil als Ausklappmenü
-export function Header({ lang, t }: { lang: Locale; t: Dict["nav"] }) {
+export function Header({ lang, t, webApp }: { lang: Locale; t: Dict["nav"]; webApp: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   // Menü schließt mit Escape (Fokus zurück auf den Menü-Knopf)
@@ -40,7 +41,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dict["nav"] }) {
           <ul className="flex items-center gap-6">
             {links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} aria-current={pathname === l.href ? "page" : undefined} className="meta transition-colors hover:text-[var(--stone)] aria-[current=page]:text-[var(--stone)]">
+                <Link href={l.href} aria-current={pathname === l.href ? "page" : undefined} className="meta transition-colors hover:text-[var(--sky)] aria-[current=page]:text-[var(--sky)]">
                   {l.label}
                 </Link>
               </li>
@@ -63,7 +64,12 @@ export function Header({ lang, t }: { lang: Locale; t: Dict["nav"] }) {
               </li>
             ))}
           </ul>
-          <Link href={href(lang, "warteliste")} className="meta hidden h-11 items-center bg-primary px-4 whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/85 min-[440px]:inline-flex">
+          {LINKS.webApp && (
+            <a href={LINKS.webApp} aria-label={webApp} title={webApp} className="meta hidden h-11 items-center gap-1.5 rounded-full border border-[var(--sky)]/60 px-4 whitespace-nowrap text-[var(--sky)] transition-colors hover:bg-[var(--sky)] hover:text-[var(--ink)] xl:inline-flex" data-testid="header-webapp">
+              {t.webApp}<span className="rounded-full bg-[var(--sky)]/15 px-1.5 py-0.5 text-[0.6rem]">{t.beta}</span>
+            </a>
+          )}
+          <Link href={href(lang, "warteliste")} className="bubble meta hidden h-11 items-center rounded-full bg-primary px-5 whitespace-nowrap text-primary-foreground transition-colors hover:bg-[color-mix(in_oklch,var(--primary)_88%,white)] min-[440px]:inline-flex">
             {t.cta}
           </Link>
           <button
@@ -89,10 +95,13 @@ export function Header({ lang, t }: { lang: Locale; t: Dict["nav"] }) {
           <ul className="divide-y">
             {[...links, { href: href(lang, "warteliste"), label: t.cta }, { href: href(lang, "presse"), label: t.press }].map((l) => (
               <li key={l.href}>
-                <Link href={l.href} onClick={() => setOpen(false)} className="poster block py-4 text-4xl transition-colors hover:text-primary">{l.label}</Link>
+                <Link href={l.href} onClick={() => setOpen(false)} className="poster block py-4 text-4xl transition-colors hover:text-[var(--sky)]">{l.label}</Link>
               </li>
             ))}
           </ul>
+          {LINKS.webApp && (
+            <a href={LINKS.webApp} className="meta mt-4 flex h-12 items-center justify-center gap-2 rounded-full border border-[var(--sky)] text-[var(--sky)]" data-testid="menu-webapp">{webApp}</a>
+          )}
         </nav>
       )}
     </header>

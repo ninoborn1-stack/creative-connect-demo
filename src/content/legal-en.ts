@@ -31,7 +31,7 @@ export const legalEn: LegalTexts = {
       { id: "inhalte", title: "Liability for content", paras: ["We create the content of this site with care but cannot guarantee that it is correct, complete and up to date. We are responsible for our own content under general law. If we learn of an infringement, we remove the content concerned without delay."] },
       { id: "links", title: "Liability for links", paras: ["This site links to a few external websites, such as the privacy notices of GitHub and Brevo. Their content is the sole responsibility of the respective provider. No infringements were apparent when the links were set. If we become aware of any, we remove the link."] },
       { id: "urheberrecht", title: "Copyright", paras: ["Texts, design and graphics on this site are protected by copyright. Any use beyond the statutory exceptions requires our consent. Third party photos are listed below under image credits."] },
-      { id: "projekt", title: "About {app}", paras: ["{app} is a project of {company}. The name is a working title and may change before the app launches."] },
+      { id: "projekt", title: "About {appFull}", paras: ["{appFull} is a project of {company}. The app runs as a web app in an invite-only beta."] },
     ],
   },
   privacy: {
@@ -76,7 +76,7 @@ export const legalEn: LegalTexts = {
         id: "warteliste", title: "Waitlist",
         paras: [
           "If you join the waitlist, we process your email address and your role (e.g. fan, artist, venue), optionally your city, and automatically the language of the page and the source (which form you used).",
-          "Purpose: we email you about the app launch and about {app}, at most once a month. The legal basis is your consent (Art. 6 (1) (a) GDPR).",
+          "Purpose: we email you about the app launch and about {appFull}, at most once a month. The legal basis is your consent (Art. 6 (1) (a) GDPR).",
           "You can withdraw your consent at any time via the unsubscribe link in every email or by writing to {email}. Processing up to the withdrawal remains lawful. We keep your data until you withdraw and delete it afterwards. Your email address may stay on a suppression list after you unsubscribe so that you reliably get no more emails (Art. 6 (1) (f) GDPR).",
         ],
       },
@@ -127,7 +127,7 @@ export const legalEn: LegalTexts = {
       },
       {
         id: "app", title: "The future app",
-        paras: ["This policy only covers this website. The {app} app will have its own privacy policy at launch."],
+        paras: ["This policy only covers this website. The {appFull} app will have its own privacy policy at launch."],
       },
     ],
   },

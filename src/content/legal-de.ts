@@ -1,5 +1,5 @@
 // Rechtstexte DE (verbindliche Fassung). Platzhalter in geschweiften Klammern füllt src/components/site/rich.tsx
-// aus LEGAL in src/lib/brand.ts: {owner} {company} {legalForm} {email} {authorityName} {authorityUrl}; {app} ist der App-Name.
+// aus LEGAL in src/lib/brand.ts: {owner} {company} {legalForm} {email} {authorityName} {authorityUrl}; {appFull} ist der App-Name.
 // Links: [Text](https://…), Hervorhebung: **Text**.
 // Hinweis: sorgfältige Vorlage, keine Rechtsberatung. Vor dem breiten Launch gegen einen Generator oder anwaltlich prüfen.
 
@@ -34,7 +34,7 @@ export const legalDe = {
       { id: "inhalte", title: "Haftung für Inhalte", paras: ["Wir erstellen die Inhalte dieser Seite mit Sorgfalt, können für Richtigkeit, Vollständigkeit und Aktualität aber keine Gewähr übernehmen. Für eigene Inhalte sind wir nach den allgemeinen Gesetzen verantwortlich. Erfahren wir von einer Rechtsverletzung, entfernen wir den betroffenen Inhalt umgehend."] },
       { id: "links", title: "Haftung für Links", paras: ["Diese Seite verlinkt auf einige externe Websites, etwa die Datenschutzhinweise von GitHub und Brevo. Für deren Inhalte ist allein der jeweilige Anbieter verantwortlich. Beim Setzen der Links waren keine Rechtsverstöße erkennbar. Werden uns welche bekannt, entfernen wir den Link."] },
       { id: "urheberrecht", title: "Urheberrecht", paras: ["Texte, Gestaltung und Grafiken dieser Seite sind urheberrechtlich geschützt. Eine Nutzung über die gesetzlichen Ausnahmen hinaus ist nur mit unserer Zustimmung erlaubt. Fotos von Dritten sind unten unter Bildnachweise aufgeführt."] },
-      { id: "projekt", title: "Über {app}", paras: ["{app} ist ein Projekt der {company}. Der Name ist ein Arbeitstitel und kann sich bis zum Start der App ändern."] },
+      { id: "projekt", title: "Über {appFull}", paras: ["{appFull} ist ein Projekt der {company}. Die App läuft als Web-App in einer Beta mit Einladung."] },
     ] as LegalSectionText[],
   },
   privacy: {
@@ -79,7 +79,7 @@ export const legalDe = {
         id: "warteliste", title: "Warteliste",
         paras: [
           "Wenn du dich in die Warteliste einträgst, verarbeiten wir deine E-Mail-Adresse und deine Rolle (z. B. Fan, Artist, Venue), freiwillig deine Stadt sowie automatisch die Sprache der Seite und die Quelle (welches Formular du genutzt hast).",
-          "Zweck: Wir informieren dich per E-Mail über den Start der App und über {app}, höchstens einmal im Monat. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).",
+          "Zweck: Wir informieren dich per E-Mail über den Start der App und über {appFull}, höchstens einmal im Monat. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).",
           "Du kannst die Einwilligung jederzeit widerrufen, über den Abmeldelink in jeder Mail oder per Mail an {email}. Die Verarbeitung bis zum Widerruf bleibt rechtmäßig. Wir speichern deine Daten bis zum Widerruf und löschen sie danach. Deine E-Mail-Adresse kann nach der Abmeldung in einer Sperrliste bleiben, damit du sicher keine Mails mehr bekommst (Art. 6 Abs. 1 lit. f DSGVO).",
         ],
       },
@@ -130,7 +130,7 @@ export const legalDe = {
       },
       {
         id: "app", title: "Die spätere App",
-        paras: ["Diese Erklärung gilt nur für diese Website. Für die App {app} gibt es zum Start eine eigene Datenschutzerklärung."],
+        paras: ["Diese Erklärung gilt nur für diese Website. Für die App {appFull} gibt es zum Start eine eigene Datenschutzerklärung."],
       },
     ] as LegalSectionText[],
   },

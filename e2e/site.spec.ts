@@ -44,7 +44,7 @@ test("Startseite auf kleinen Handys (320 × 640): Warteliste sofort sichtbar, ni
 
 test("Ohne Store-Einträge keine Store-Badges, nur der neutrale Hinweis", async ({ page }) => {
   await page.goto("de/download/");
-  await expect(page.getByTestId("platforms-soon").first()).toContainText("iOS, Android und Web");
+  await expect(page.getByTestId("platforms-soon").first()).toContainText("Web-App in der Beta");
   await expect(page.getByText(/App Store|Google Play/)).toHaveCount(0);
 });
 
@@ -95,7 +95,7 @@ test("DJ-Pult-Intro: läuft beim Laden der Startseite, blendet sich aus, nicht b
   await expect(page.locator("html")).not.toHaveClass(/intro-on/, { timeout: 12000 });
   // Interne Navigation zurück zur Startseite spielt es nicht noch einmal
   await page.goto("de/artists/");
-  await page.getByRole("banner").getByRole("link", { name: /Bubblegum/ }).first().click();
+  await page.getByRole("banner").getByRole("link", { name: /Bubbelgum/ }).first().click();
   await expect(page).toHaveURL(/\/de\/$/);
   await expect(intro).toBeHidden();
   // Bewegung reduzieren: kein Intro
