@@ -49,7 +49,7 @@
 @media (max-width: 1023px) { .sc-hero { --ph: min(70svh, calc((100vw - 3rem) * 2.133), 700px); --ry: -9deg; --rx: 4deg; } }
 /* Querformat mit wenig Höhe (Handy quer): Handy kleiner neben dem Text */
 @media (orientation: landscape) and (max-height: 540px) { .sc-hero { --ph: calc(100svh - 9rem); } }
-/* Stone-Blue-Licht von hinten oben */
+/* Himmelblau-Licht von hinten oben */
 .sc-hero-light {
   position: absolute; left: 50%; top: 28%; z-index: -1; width: 170%; aspect-ratio: 1; translate: -50% -50%; pointer-events: none;
   background: radial-gradient(closest-side, color-mix(in oklch, var(--sky) 58%, transparent), color-mix(in oklch, var(--sky) 18%, transparent) 45%, transparent 72%);
@@ -129,7 +129,7 @@
 }
 :root:not([data-motion="reduce"]) .sc-shine > span { animation: sc-shine 7s ease-in-out infinite; }
 @keyframes sc-shine { 0%, 55% { transform: translateX(-60%); } 100% { transform: translateX(60%); } }
-/* Backstage-Hero „Fünf Swipes, live“: fast schwarz, Nachtstadt in Stone Blue, Scarlet nur als Akzent der Session.
+/* Backstage-Hero „Fünf Swipes, live“: fast schwarz, Nachtstadt in Himmelblau, Scarlet nur als Akzent der Session.
    data-live setzt das Skript (nur mit Bewegung), data-step zählt die Swipes, data-done = Session bestätigt.
    Ohne data-live (Bewegung reduziert, kein Skript): Endzustand, still. */
 .sc-bs { --bs-pw: 248px; background: oklch(0.065 0.02 253); color: var(--bone); padding-block: 2.5rem 3rem; }
@@ -231,7 +231,7 @@
   --fw: calc(var(--cw) + var(--n) * var(--fx) + var(--n) * (var(--n) - 1) * var(--fq));
 }
 .sc-layers-stage { position: relative; height: 586px; }
-/* Licht wie im Hero: großer, sehr weicher Stone-Blue-Schein hinter der Tafelgruppe; darunter ein gemeinsamer Bodenschatten */
+/* Licht wie im Hero: großer, sehr weicher Himmelblau-Schein hinter der Tafelgruppe; darunter ein gemeinsamer Bodenschatten */
 .sc-layers-stage::before, .sc-layers-stage::after { content: ""; position: absolute; z-index: -1; pointer-events: none; translate: -50% -50%; }
 .sc-layers-stage::before {
   left: 50%; top: 42%; width: min(1100px, 120%); aspect-ratio: 1.6;

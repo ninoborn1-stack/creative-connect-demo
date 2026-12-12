@@ -83,7 +83,6 @@
   --chart-5: oklch(0.75 0.12 70);
   --radius: 0.75rem;
   /* Hero-Töne (theme-unabhängig, liegen auf dem Foto) */
-  --hero-ink: oklch(0.2 0.06 252);
   --hero-text: oklch(0.97 0.008 240);
   --champagne: oklch(0.86 0.06 75);
   --sidebar: oklch(0.955 0.012 240);
@@ -98,7 +97,7 @@
 
 .dark {
   /* Standard: dunkel, Egyptian Blue mit Scarlet */
-  --background: oklch(0.205 0.058 252);
+  --background: oklch(0.205 0.058 252); /* Dunkelblau #011730 (App: dark.background) */
   --foreground: oklch(0.965 0.008 240);
   --card: oklch(0.245 0.065 251.6);
   --card-foreground: oklch(0.965 0.008 240);
@@ -178,7 +177,7 @@
 :root {
   --signal: oklch(0.66 0.23 27); /* helles Scarlet für Hover und kleine Akzente */
   --bone: oklch(0.965 0.008 240);
-  --ink: oklch(0.17 0.055 253); /* tiefes Egyptian Blue für Bildflächen und Footer */
+  --ink: oklch(0.17 0.05 255); /* #000F26 wie ink in der App: tiefes Blau für Bildflächen und Footer */
   --sky: oklch(0.772 0.125 232.8); /* Himmelblau #55C2F7, zweite Hauptfarbe: Auswahl, Linien, Licht */
   --font-display: var(--font-sans); /* Überschriften ohne .poster bleiben in Inter (vorher undefiniert, fiel still auf Inter zurück) */
   --sky-deep: oklch(0.486 0.118 245); /* #0B649D, Himmelblau als Schrift auf hellen Flächen */

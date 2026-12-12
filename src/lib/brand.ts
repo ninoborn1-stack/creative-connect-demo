@@ -7,7 +7,8 @@
 export const APP_NAME = "Bubbelgum";
 export const APP_FULL = "Bubbelgum social";
 
-// Farbwelt wie in der App (bubblegum-app, packages/ui-tokens, Flag brandIdentity). Die CSS-Tokens in
+// Farbwelt exakt aus der App (Quelle: bubblegum-app packages/ui-tokens/src/index.ts, dark.background,
+// brandDark.primary, dark.hot; Stand 12.12.2026). Bei Änderungen in der App hier und in globals.css nachziehen. Die CSS-Tokens in
 // src/app/globals.css nutzen dieselben Werte. Nachtblau trägt, Himmelblau zeigt Auswahl und Zustände,
 // Rot nur für das Aktive und die wichtigste Aktion. Kontrast (WCAG AA): Himmelblau auf Nachtblau 8,9; Weiß auf Rot 5,2.
 export const COLORS = {
@@ -16,6 +17,7 @@ export const COLORS = {
   sky: "#55C2F7", // zweite Hauptfarbe
   red: "#D61C26", // Akzent
   redText: "#FF8A80", // Rot als kleine Schrift auf Nachtblau
+  ink: "#000F26", // tiefes Blau für Bildflächen und Footer
 } as const;
 
 // Geplante Domain, noch nicht gekauft. Nirgends fest in Texte schreiben, nur von hier lesen.

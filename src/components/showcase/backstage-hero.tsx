@@ -8,7 +8,7 @@ import { PhoneFrame } from "@/components/preview/phone-frame";
 import { Photo, type PhotoName } from "@/components/site/photo";
 import { MotionScope, motionReduced } from "@/components/showcase/motion-scope";
 
-// Backstage-Hero „Fünf Swipes, live“: Nachtstadt in Stone Blue (Linien-Skyline, Stadtplan mit aufglimmenden
+// Backstage-Hero „Fünf Swipes, live“: Nachtstadt in Himmelblau (Linien-Skyline, Stadtplan mit aufglimmenden
 // Punkten, schmaler Lichtkegel), davor das Handy im Reisemodus, leicht im Raum gedreht wie im Startseiten-Hero.
 // Karten von Studios, Venues und Mitgliedern gleiten nacheinander ins Bild und werden geswipt, der große Zähler
 // zählt mit. Das Studio wird je Stadt bei einem festen, unregelmäßigen Swipe gefunden (found: 1 bis 5, nie zweimal
