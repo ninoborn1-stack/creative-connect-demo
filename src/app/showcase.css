@@ -527,12 +527,21 @@
 @media (min-width: 1024px) { .sc-panel-item { width: var(--pwid); } }
 
 /* ---------- Footer-Schriftzug ---------- */
-.sc-wordmark { position: relative; height: 17vw; overflow: hidden; background: oklch(0.135 0.045 253); display: flex; justify-content: center; }
-/* Schriftzug aus dem Logo, unten angeschnitten, weiches Himmelblau-Licht dahinter */
-.sc-wordmark::before { content: ""; position: absolute; inset: 20% 10% -60%; background: radial-gradient(closest-side, color-mix(in oklch, var(--sky) 22%, transparent), transparent); pointer-events: none; }
-.sc-wordmark-img {
-  position: relative; width: 88vw; height: auto; margin-top: 2.5vw; opacity: .92;
-  transform: translateY(calc((1 - var(--p)) * 22%));
+.sc-wordmark { position: relative; overflow: hidden; background: oklch(0.135 0.045 253); display: flex; justify-content: center; padding: clamp(1.5rem, 4vw, 4rem) 1rem clamp(2.5rem, 6vw, 6rem); }
+/* Schriftzug als Text in der Logo-Optik, vollständig sichtbar, weiches Himmelblau-Licht dahinter */
+.sc-wordmark::before { content: ""; position: absolute; inset: 10% 10% -40%; background: radial-gradient(closest-side, color-mix(in oklch, var(--sky) 22%, transparent), transparent); pointer-events: none; }
+.sc-wordmark-text {
+  position: relative; display: inline-flex; flex-direction: column; align-items: flex-end;
+  font-size: min(19vw, 22rem); line-height: 0.92; letter-spacing: -0.01em; white-space: nowrap;
+  transform: translateY(calc((1 - var(--p, 1)) * 12%));
+}
+.sc-wordmark-main {
+  color: #F2F2F4;
+  text-shadow: 0 0.012em 0 #153F63, 0 -0.012em 0 #153F63, 0.012em 0 0 #153F63, -0.012em 0 0 #153F63, 0 0.05em 0.12em rgb(0 0 0 / 0.35);
+}
+.sc-wordmark-sub {
+  margin-top: -0.06em; font-size: 0.62em; line-height: 1; color: var(--sky);
+  text-shadow: 0 0.02em 0 #153F63, 0 -0.02em 0 #153F63, 0.02em 0 0 #153F63, -0.02em 0 0 #153F63, 0 0.05em 0.12em rgb(0 0 0 / 0.35);
 }
 
 /* ---------- Einblenden, Buttons, FAQ ---------- */

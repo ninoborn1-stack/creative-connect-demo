@@ -15,6 +15,7 @@ const NIGHT = pick(/night: "([^"]+)"/, "#011730");
 const SKY = pick(/sky: "([^"]+)"/, "#55C2F7");
 const RED = pick(/red: "([^"]+)"/, "#D61C26");
 const BONE = "#EFF4F8";
+const INK = pick(/ink: "([^"]+)"/, "#000F26"); // dunkler als Nachtblau, damit die Icon-Kachel (#011730) im OG-Bild absticht
 const src = (f) => path.join(ROOT, "assets/brand", f);
 const out = (...p) => path.join(ROOT, "public", ...p);
 for (const d of ["brand", "icons", "og"]) mkdirSync(out(d), { recursive: true });
@@ -55,22 +56,26 @@ const LOGO_W = 620;
 const logo = await sharp(src("logo-full.png")).resize({ width: LOGO_W }).png().toBuffer();
 const ogIcon = await (await appIcon("app-icon-1024.png", 240, 54)).toBuffer();
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const og = (claim, sub) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+const og = (claim, sub, tags) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <radialGradient id="g" cx="78%" cy="18%" r="70%"><stop offset="0" stop-color="${SKY}" stop-opacity=".28"/><stop offset="1" stop-color="${SKY}" stop-opacity="0"/></radialGradient>
     <radialGradient id="r" cx="8%" cy="100%" r="45%"><stop offset="0" stop-color="${RED}" stop-opacity=".22"/><stop offset="1" stop-color="${RED}" stop-opacity="0"/></radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
   </defs>
-  <rect width="1200" height="630" fill="${NIGHT}"/>
+  <rect width="1200" height="630" fill="${INK}"/>
   <rect width="1200" height="630" fill="url(#g)"/>
   <rect width="1200" height="630" fill="url(#r)"/>
+  <!-- Icon-Kachel oben rechts: weicher Schatten darunter und Himmelblau-Schein, damit sie sofort auffällt -->
+  <rect x="904" y="92" width="224" height="224" rx="54" fill="#000000" fill-opacity=".7" filter="url(#soft)"/>
+  <rect x="884" y="52" width="264" height="264" rx="64" fill="${SKY}" fill-opacity=".38" filter="url(#soft)"/>
   <text x="80" y="420" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="800" font-size="62" letter-spacing="-1" fill="${BONE}">${esc(claim)}</text>
   <text x="80" y="478" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="500" font-size="32" fill="${SKY}">${esc(sub)}</text>
-  <text x="80" y="566" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="22" letter-spacing="4" fill="${BONE}" fill-opacity=".6">ARTISTS · EVENTS · MUSIK · STUDIOS</text>
+  <text x="80" y="566" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="22" letter-spacing="4" fill="${BONE}" fill-opacity=".6">${tags}</text>
 </svg>`;
-for (const [lang, claim, sub] of [
-  ["de", "Swipe dich durch die Szene.", "Die App, die dich nach vorne bringt."],
-  ["en", "Swipe through the scene.", "The app that moves you forward."],
+for (const [lang, claim, sub, tags] of [
+  ["de", "Swipe dich durch die Szene.", "Die App, die dich nach vorne bringt.", "ARTISTS · EVENTS · MUSIK · STUDIOS"],
+  ["en", "Swipe through the scene.", "The app that moves you forward.", "ARTISTS · EVENTS · MUSIC · STUDIOS"],
 ]) {
-  await sharp(Buffer.from(og(claim, sub))).composite([{ input: logo, left: 64, top: 64 }, { input: ogIcon, left: 1200 - 64 - 240, top: 64 }]).png().toFile(out("og", `og-${lang}.png`));
+  await sharp(Buffer.from(og(claim, sub, tags))).composite([{ input: logo, left: 64, top: 64 }, { input: ogIcon, left: 1200 - 64 - 240, top: 64 }]).png().toFile(out("og", `og-${lang}.png`));
 }
 console.log("Marken-Assets erzeugt: public/brand, public/icons, public/og");
