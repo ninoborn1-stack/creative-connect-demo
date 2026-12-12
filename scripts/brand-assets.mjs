@@ -34,7 +34,7 @@ for (const [file, name, widths] of variants) {
 }
 
 // 2. App-Icon: das B auf Dunkelblau mit breitem himmelblauem Rand, genau wie in der App
-// (Variante E aus brand/build-icons.py der App: Grund #011024, Rand 30 px in #69BBF0 auf das 449-px-B).
+// (Variante E aus brand/build-icons.py der App: Grund #011730, Rand 30 px in #55C2F7, Farben aus den Tokens der App auf das 449-px-B).
 // app-icon-1024.png ist pixelgleich mit brand/preview/icon-E-1024.png der App, app-icon-flat-1024.png
 // nutzt das flache B (zwei Flächen) für kleine Größen, app-icon-maskable-1024.png hat die Android-Sicherheitszone.
 async function appIcon(file, size, radius = 0) {
