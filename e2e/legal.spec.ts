@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import { LINKS } from "../src/lib/brand";
 import { LEGAL_PATHS, PAGES_BY_LANG } from "./pages";
 
 // Rechtliches: Platzhalter-Check, keine Fremdanfragen und keine Cookies, Footer-Links, Impressum, Datenschutz,
@@ -116,7 +117,19 @@ test("Datenschutz DE: alle Pflichtabschnitte", async ({ page }) => {
     await expect(main, text).toContainText(text);
   }
   await expect(main.getByRole("link", { name: "Berliner Beauftragte für Datenschutz und Informationsfreiheit" })).toHaveAttribute("href", "https://www.datenschutz-berlin.de");
-  await expect(main).toContainText("21. November 2026");
+  await expect(main).toContainText("17. Dezember 2026");
+});
+
+test("Datenschutz: Warteliste läuft in der App, frühere Einträge bleiben beschrieben", async ({ page }) => {
+  for (const [path, gone, earlier] of [["de/datenschutz/", "kein Formular für die Warteliste mehr", "Frühere Einträge"], ["en/privacy/", "no longer has a waitlist form", "Earlier entries"]]) {
+    await page.goto(path);
+    const section = page.locator("#warteliste");
+    await expect(section).toContainText(gone);
+    await expect(section).toContainText(earlier);
+    await expect(section.locator(`a[href="${LINKS.waitlist}"]`)).toHaveCount(1);
+    await expect(section.locator(`a[href="${LINKS.appPrivacy}"]`)).toHaveCount(1);
+    await expect(page.getByRole("main")).not.toContainText("{");
+  }
 });
 
 test("Jedes Foto hat einen Bildnachweis", () => {
@@ -130,31 +143,6 @@ test("Sitemap: vier Rechtsseiten ja, Bestätigungsseiten nein", async ({ request
   for (const p of ["/de/impressum/", "/en/imprint/", "/de/datenschutz/", "/en/privacy/"]) expect(xml).toContain(p);
   expect(xml).not.toMatch(/bestaetigt|confirmed|\/en\/impressum\/|\/en\/datenschutz\//);
 });
-
-for (const c of [
-  { name: "Warteliste DE", url: "de/warteliste/", form: "waitlist-form", fill: { "E-Mail-Adresse": "test@example.com" }, select: ["Ich bin …", "fan"], submit: "Eintragen", error: "Bitte setz das Häkchen", hint: "Du bekommst eine E-Mail zur Bestätigung." },
-  { name: "Waitlist EN", url: "en/warteliste/", form: "waitlist-form", fill: { "Email address": "test@example.com" }, select: ["I am …", "fan"], submit: "Sign up", error: "Please tick the box", hint: "You’ll get an email to confirm." },
-]) {
-  test(`${c.name}: ohne Häkchen kein Absenden, mit Häkchen Erfolg`, async ({ page }) => {
-    const sent: string[] = [];
-    await page.route("https://*.sibforms.com/**", async (route) => { sent.push(route.request().url()); await route.fulfill({ status: 200, body: "ok" }); });
-    await page.goto(c.url);
-    const form = page.getByTestId(c.form);
-    for (const [label, value] of Object.entries(c.fill)) await form.getByLabel(label).fill(value);
-    await form.getByLabel(c.select[0]).selectOption(c.select[1]);
-    await expect(form.getByTestId("consent")).not.toBeChecked();
-    await expect(form.getByTestId("confirm-hint")).toHaveText(c.hint);
-    await form.getByRole("button", { name: c.submit, exact: true }).click();
-    await expect(form.getByTestId("consent-error")).toContainText(c.error);
-    await expect(form.getByTestId("consent")).toHaveAttribute("aria-describedby", /consent-error/);
-    expect(sent).toHaveLength(0);
-    await form.getByTestId("consent").check();
-    await expect(form.getByTestId("consent-error")).toHaveCount(0);
-    await form.getByRole("button", { name: c.submit, exact: true }).click();
-    await expect(page.getByTestId("form-success")).toBeVisible();
-    expect(sent).toHaveLength(1);
-  });
-}
 
 test("Backstage: Einwilligung mit Mindestalter, Link auf die Datenschutzseite der Sprache", async ({ page }) => {
   await page.goto("en/backstage/");

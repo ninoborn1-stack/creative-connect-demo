@@ -45,7 +45,7 @@ Weitere Skripte: `pnpm lint`, `pnpm typecheck`, `pnpm check:dashes` (keine Gedan
 | Backstage | `/backstage/` | Privater Bereich auf Einladung, So funktioniert es, Bewerbungsformular |
 | Bestätigt | `/de/bestaetigt/`, `/en/confirmed/` | Danke-Seite nach der Double-Opt-in-Bestätigung (noindex) |
 | App | `/download/` | Hinweis „iOS, Android und Web · startet bald“ (Store-Badges erst mit echten Store-Links), Web-App, Vorschau |
-| Warteliste | `/warteliste/` | Formular mit E-Mail, Rolle, Stadt, Double-Opt-in über Brevo |
+| Warteliste | `/warteliste/` | Kurze Seite mit drei Schritten und Knopf zur Warteliste der App (`LINKS.waitlist`), kein Formular, kein automatischer Sprung |
 | Presse & Kontakt | `/presse/` | Fact Sheet, Kontakt, Pressekit |
 | Impressum, Datenschutz | `/de/impressum/`, `/en/imprint/`, `/de/datenschutz/`, `/en/privacy/` | Betreiberdaten aus `LEGAL` in `brand.ts`, Texte in `src/content/legal-de.ts` und `legal-en.ts` |
 | 404 | jede unbekannte Adresse | zweisprachig (`src/app/global-not-found.tsx`) |
@@ -92,14 +92,13 @@ Die App als Star der Seite, alles ohne Animations-Bibliothek: CSS plus ein klein
 
 ## Formulare mit Brevo (Free-Plan)
 
-Zwei eigene Formulare senden direkt an Brevo, Brevo verschickt die Double-Opt-in-Mail:
+Nur noch die Backstage-Bewerbung sendet direkt an Brevo, Brevo verschickt die Double-Opt-in-Mail. Die Warteliste läuft seit 17.12.2026 in der App (`LINKS.waitlist` in `src/lib/brand.ts`); die früheren Einträge bleiben in Brevo.
 
-- **Warteliste** (`/warteliste/` und Abschluss der Startseite): E-Mail, Rolle (`?rolle=artist` belegt vor), Stadt; dazu versteckt `SPRACHE` und `QUELLE=warteliste`
 - **Backstage-Bewerbung** (`/backstage/`): Name, Künstler- oder Firmenname, E-Mail, Rolle, Stadt, Land, Links, Empfohlen von, Nachricht; dazu `SPRACHE` und `QUELLE=backstage`
 
 Nach dem Klick in der Bestätigungsmail leitet Brevo auf `/de/bestaetigt/` bzw. `/en/confirmed/` (mit `?backstage=1` eigener Text). Beide Seiten sind `noindex` und nicht in der Sitemap.
 
-Einrichtung Schritt für Schritt, inklusive Texte für die Bestätigungsmails: **[docs/brevo-setup.md](docs/brevo-setup.md)**. Die vier Formular-Adressen stehen in `src/lib/brand.ts` (`BREVO.waitlist.de/en`, `BREVO.backstage.de/en`). Fehlt eine, zeigt das Formular beim Absenden „Öffnet in Kürze“.
+Einrichtung Schritt für Schritt, inklusive Texte für die Bestätigungsmails: **[docs/brevo-setup.md](docs/brevo-setup.md)**. Die Formular-Adressen stehen in `src/lib/brand.ts` (`BREVO.backstage.de/en`). Fehlt eine, zeigt das Formular beim Absenden „Öffnet in Kürze“.
 
 ## Rechtliches
 
@@ -133,7 +132,7 @@ Statischer Export – läuft auf jedem Static-Host.
 - **GitHub Pages:** `.github/workflows/pages.yml` baut bei Push auf `master`/`main` mit beiden Variablen.
 - **Cloudflare Pages (Free, kommerzielle Nutzung erlaubt):** Build-Befehl `pnpm build:pages`, Ausgabeordner `out`, `SITE_URL` setzen, `PAGES_BASE_PATH` leer.
 
-Keine Cookies, keine Analyse, keine externen Dienste beim Seitenaufruf → kein Cookie-Banner nötig (dokumentiert in `brand.ts` bei `ANALYTICS`). Das Wartelisten-Formular spricht Brevo erst beim Absenden an.
+Keine Cookies, keine Analyse, keine externen Dienste beim Seitenaufruf → kein Cookie-Banner nötig (dokumentiert in `brand.ts` bei `ANALYTICS`). Das Backstage-Formular spricht Brevo erst beim Absenden an.
 
 ## Aufbau
 
@@ -146,7 +145,7 @@ src/lib/i18n.ts         Sprachen, Seiten-Slugs, href(lang, slug)
 src/content/de.ts, en.ts      alle Seitentexte
 src/content/preview-data.ts   Inhalte der App-Vorschau
 src/app/[lang]/         Layout und Seiten; src/app/sitemap.ts, robots.ts, manifest.ts, global-not-found.tsx
-src/components/site/    Header, Footer, Bausteine, Fotos, Store-Buttons, Wartelisten-Formular, Rechtsseiten
+src/components/site/    Header, Footer, Bausteine, Fotos, Store-Buttons, Wartelisten-Karte, Rechtsseiten
 src/components/preview/ interaktive App-Vorschau (Rahmen, Platzhalter, Loader, App)
 scripts/                images.mjs, brand-assets.mjs, postbuild.mjs, serve.mjs
 docs/                   Design-Konzept, Konventionen
@@ -160,7 +159,7 @@ Alle mit `PLATZHALTER` markiert in `src/lib/brand.ts`:
 - [ ] Domain (`SITE_URL` bzw. Build-Variable)
 - [ ] Store-Links, Web-App- und Bewerbungs-Link (`LINKS`); solange leer, zeigt die Seite keine Store-Badges
 - [ ] Mit den Store-Links die offiziellen Badges von Apple und Google einsetzen (`src/components/site/stores.tsx`)
-- [x] Vier Brevo-Formular-Adressen (`BREVO.waitlist`, `BREVO.backstage`), Einrichtung in `docs/brevo-setup.md`
+- [x] Brevo-Formular-Adressen (`BREVO.backstage`), Einrichtung in `docs/brevo-setup.md`
 - [x] Betreiberdaten (`LEGAL`): Inhaber, Anschrift, E-Mail, Telefon, Aufsichtsbehörde, Stand
 - [ ] USt-IdNr. in `LEGAL.vatId` eintragen, sobald vorhanden (die Zeile im Impressum erscheint dann automatisch)
 - [ ] Impressum und Datenschutz vor dem breiten Launch gegen einen Generator (eRecht24, Dr. Schwenke) oder anwaltlich prüfen lassen

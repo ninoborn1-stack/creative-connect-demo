@@ -33,18 +33,19 @@ export const LINKS = {
   appStore: "", // PLATZHALTER, z. B. "https://apps.apple.com/app/id…"
   playStore: "", // PLATZHALTER, z. B. "https://play.google.com/store/apps/details?id=…"
   webApp: "https://bubblegum-app-mu.vercel.app", // Web-App (Beta, nur mit Einladung)
+  // Die einzige Warteliste: in der App, mit Bestätigung per Mail. Einen Sprachparameter kennt die App nicht (Stand
+  // 17.12.2026), sie wählt DE oder EN nach der Browsersprache. Deshalb dieselbe Adresse für beide Sprachen.
+  waitlist: "https://bubblegum-app-mu.vercel.app/warteliste",
+  appPrivacy: "https://bubblegum-app-mu.vercel.app/datenschutz",
   apply: "", // Bewerbung im Web; leer = Warteliste
 } as const;
 
-// Formulare über Brevo (Free-Plan, Double-Opt-in), je Formular und Sprache eine eigene Brevo-Formular-Adresse.
+// Backstage-Bewerbung über Brevo (Free-Plan, Double-Opt-in). Die Warteliste läuft in der App (LINKS.waitlist).
+// Je Sprache eine eigene Brevo-Formular-Adresse.
 // Einrichtung Schritt für Schritt: docs/brevo-setup.md. Dort aus dem Einbettungscode jedes Formulars die
 // action-URL (https://….sibforms.com/serve/…) kopieren und hier eintragen.
 // Leer = Formular sichtbar, Absenden zeigt „Öffnet in Kürze“ (kein Fehler).
 export const BREVO = {
-  waitlist: {
-    de: "https://84f491e4.sibforms.com/serve/MUIFAMUld2IfxBsn6cAyBqJjK1Z8oZ2kwva8L7y5BALNEKSJ1SLDUbzsjwac5_bGuZngot-mT64QnPbTgG03dC8HMQUTaQ3UzaHkV36XtFi7p8NWT8YFkJ2abp8o7h3gCIwO9wsz6qAquEYbGNcGYJJW8eep7LEUepklsCxPJEG8Sj32Tn8W2aGMBYeUwzxu9mDJgs3l9vKbmVgl9Q==",
-    en: "https://84f491e4.sibforms.com/serve/MUIFAFoMJevjJ1W8QHv1okIgQQ_KEv15yOUa6cNRelg-PTKTW9S-srodSL9JRDAkvWRyjd2_6AFDz2wQ5jDKKxn3vEGsHaSBDSOBHM9vuL3Ea2283bKFE-ctsGyRYbLgaX6ZfnG0yDH-gHk8ZYetFS0TnOHry89iG4vEf1sp1ayvsfReDdxQZ_dczwxDBTeACQRkIJM53K99ip83nw==",
-  },
   backstage: {
     de: "https://84f491e4.sibforms.com/serve/MUIFAATuZ9W4vQsPMBlQkzAuzIZdVT9NgEPd7PMBWzNFWChOaYiKa9d1Wi7NGsI1XJXwGGByNx0afLlBbJaaCIAxBGvBUQTVuHHZdI8faCZtK9yvc4ZpeNAdl0I5PmVmIuXj2iroeiqZXQt9fvJ258g0IIl_MGdLGGRNEtf934Ka6WwH-zNJN4UX2r1LY2iMTBfOGHwK8GeCP28D2A==",
     en: "https://84f491e4.sibforms.com/serve/MUIFAPzra0ZQ5Dy4WcxBFRDJTKqYV15W2CSfslDRJysLwfEQO5Qr7FgXLrM4dcL5fN0Akrj1EsM7p5SK3LttAfnZe4CzRD1E4ifpvR4-3zfZrVB-CaCGVhH7gJQa_T-iZKGGjjYPA3hh6swuoTYWEjyRFWmJGlmrTRMoCU235Rp9Zmv00Y6Ut7eNB1qpN2K6nQMRS_k7ELvbsQce4g==",
@@ -80,7 +81,7 @@ export const LEGAL = {
     name: "Berliner Beauftragte für Datenschutz und Informationsfreiheit",
     url: "https://www.datenschutz-berlin.de",
   },
-  lastUpdated: "2026-11-21", // Stand der Rechtstexte (JJJJ-MM-TT), bei jeder inhaltlichen Änderung anpassen
+  lastUpdated: "2026-12-17", // Stand der Rechtstexte (JJJJ-MM-TT), bei jeder inhaltlichen Änderung anpassen
 } as const;
 
 export const telHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, "")}`;

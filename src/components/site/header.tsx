@@ -69,9 +69,9 @@ export function Header({ lang, t, webApp }: { lang: Locale; t: Dict["nav"]; webA
               {t.webApp}<span className="rounded-full bg-[var(--sky)]/15 px-1.5 py-0.5 text-[0.6rem]">{t.beta}</span>
             </a>
           )}
-          <Link href={href(lang, "warteliste")} className="bubble meta hidden h-11 items-center rounded-full bg-primary px-5 whitespace-nowrap text-primary-foreground transition-colors hover:bg-[color-mix(in_oklch,var(--primary)_88%,white)] min-[440px]:inline-flex">
+          <a href={LINKS.waitlist} className="bubble meta hidden h-11 items-center rounded-full bg-primary px-5 whitespace-nowrap text-primary-foreground transition-colors hover:bg-[color-mix(in_oklch,var(--primary)_88%,white)] min-[440px]:inline-flex">
             {t.cta}
-          </Link>
+          </a>
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
@@ -93,9 +93,11 @@ export function Header({ lang, t, webApp }: { lang: Locale; t: Dict["nav"]; webA
             ))}
           </ul>
           <ul className="divide-y">
-            {[...links, { href: href(lang, "warteliste"), label: t.cta }, { href: href(lang, "presse"), label: t.press }].map((l) => (
+            {[...links, { href: LINKS.waitlist, label: t.cta }, { href: href(lang, "presse"), label: t.press }].map((l) => (
               <li key={l.href}>
-                <Link href={l.href} onClick={() => setOpen(false)} className="poster block py-4 text-4xl transition-colors hover:text-[var(--sky)]">{l.label}</Link>
+                {l.href.startsWith("http")
+                  ? <a href={l.href} className="poster block py-4 text-4xl transition-colors hover:text-[var(--sky)]">{l.label}</a>
+                  : <Link href={l.href} onClick={() => setOpen(false)} className="poster block py-4 text-4xl transition-colors hover:text-[var(--sky)]">{l.label}</Link>}
               </li>
             ))}
           </ul>

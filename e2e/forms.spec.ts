@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// Brevo-Formulare (Warteliste, Backstage), Bestätigungsseiten und Backstage in der Vorschau.
+// Brevo-Formular (Backstage), Bestätigungsseiten und Backstage in der Vorschau.
 // Erfolg wird mit einer Test-URL simuliert: window.__BREVO_URL_OVERRIDE__ + abgefangener Request.
 const FAKE = "https://test.sibforms.com/serve/fake";
 
@@ -13,38 +13,6 @@ async function mockBrevo(page: Page) {
   });
   return bodies;
 }
-
-test("Warteliste: Pflichtfelder werden geprüft, nichts wird gesendet", async ({ page }) => {
-  const bodies = await mockBrevo(page);
-  await page.goto("de/warteliste/");
-  await page.getByRole("button", { name: "Eintragen" }).click();
-  await expect(page.getByTestId("form-success")).toHaveCount(0);
-  await page.getByLabel("E-Mail-Adresse").fill("keine-mail");
-  await page.getByRole("button", { name: "Eintragen" }).click();
-  expect(await page.getByLabel("E-Mail-Adresse").evaluate((el: HTMLInputElement) => el.validity.valid)).toBe(false);
-  expect(bodies).toHaveLength(0);
-});
-
-test("Warteliste: Rolle per URL vorbelegt, Erfolg mit Brevo-Feldern", async ({ page }) => {
-  const bodies = await mockBrevo(page);
-  await page.goto("de/warteliste/?rolle=artist");
-  await expect(page.getByLabel("Ich bin …")).toHaveValue("artist");
-  await page.getByLabel("E-Mail-Adresse").fill("test@example.com");
-  await page.getByLabel("Stadt (optional)").fill("Hamburg");
-  await page.getByRole("checkbox").check();
-  await page.getByRole("button", { name: "Eintragen" }).click();
-  await expect(page.getByTestId("form-success")).toContainText("Bitte bestätige deine E-Mail");
-  const sent = new URLSearchParams(bodies[0]);
-  expect(Object.fromEntries(sent)).toMatchObject({ EMAIL: "test@example.com", ROLLE: "artist", STADT: "Hamburg", SPRACHE: "de", QUELLE: "warteliste", locale: "de", email_address_check: "" });
-  expect([...sent.keys()].sort()).toEqual(["EMAIL", "ROLLE", "STADT", "SPRACHE", "QUELLE", "locale", "email_address_check"].sort());
-});
-
-test("Startseite: „Als Kreative:r bewerben“ führt zur Warteliste mit Rolle", async ({ page }) => {
-  await page.goto("de/");
-  await page.getByRole("link", { name: /Als Kreative:r bewerben/ }).click();
-  await expect(page).toHaveURL(/warteliste\/\?rolle=artist$/);
-  await expect(page.getByLabel("Ich bin …")).toHaveValue("artist");
-});
 
 test("Backstage: Bewerbung mit allen Feldern, englisch", async ({ page }) => {
   const bodies = await mockBrevo(page);
@@ -77,7 +45,6 @@ test("Echte Brevo-Adressen: jedes Formular sendet an sein eigenes Brevo-Formular
   const hits: string[] = [];
   await page.route("https://*.sibforms.com/**", async (route) => { hits.push(route.request().url()); await route.fulfill({ status: 200, body: "ok" }); });
   const cases = [
-    { url: "de/warteliste/", key: "MUIFAMUld2" }, { url: "en/warteliste/", key: "MUIFAFoMJe" },
     { url: "de/backstage/", key: "MUIFAATuZ9" }, { url: "en/backstage/", key: "MUIFAPzra0" },
   ];
   for (const c of cases) {

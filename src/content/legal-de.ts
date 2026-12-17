@@ -52,7 +52,7 @@ export const legalDe = {
         id: "ueberblick", title: "Kurz vorab",
         paras: [
           "Diese Website ist eine reine Informationsseite. Sie setzt keine Cookies, speichert ohne dein Zutun nichts in deinem Browser und nutzt kein Tracking, keine Reichweitenmessung und keine Werbung. Schriften, Bilder und Hörproben kommen vom selben Server wie die Seite, es werden keine Inhalte von fremden Servern nachgeladen.",
-          "Personenbezogene Daten verarbeiten wir darüber hinaus nur, wenn du dich in die Warteliste einträgst, dich für Backstage bewirbst oder uns schreibst.",
+          "Personenbezogene Daten verarbeiten wir darüber hinaus nur, wenn du dich für Backstage bewirbst oder uns schreibst. Die Warteliste läuft in der App, nicht auf dieser Website.",
         ],
       },
       {
@@ -78,7 +78,8 @@ export const legalDe = {
       {
         id: "warteliste", title: "Warteliste",
         paras: [
-          "Wenn du dich in die Warteliste einträgst, verarbeiten wir deine E-Mail-Adresse und deine Rolle (z. B. Fan, Artist, Venue), freiwillig deine Stadt sowie automatisch die Sprache der Seite und die Quelle (welches Formular du genutzt hast).",
+          "Auf dieser Website gibt es kein Formular für die Warteliste mehr. Die Knöpfe führen zur [Warteliste der App]({waitlistUrl}). Erst wenn du darauf klickst, verbindet sich dein Browser mit der App. Was du dort einträgst, wird in der App verarbeitet, dafür gilt die [Datenschutzerklärung der App]({appPrivacyUrl}).",
+          "**Frühere Einträge:** Hast du dich über das frühere Formular auf dieser Website eingetragen, verarbeiten wir weiterhin deine E-Mail-Adresse und deine Rolle (z. B. Fan, Artist, Venue), deine Stadt, falls du sie angegeben hast, sowie die Sprache der Seite und die Quelle (welches Formular du genutzt hast).",
           "Zweck: Wir informieren dich per E-Mail über den Start der App und über {appFull}, höchstens einmal im Monat. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).",
           "Du kannst die Einwilligung jederzeit widerrufen, über den Abmeldelink in jeder Mail oder per Mail an {email}. Die Verarbeitung bis zum Widerruf bleibt rechtmäßig. Wir speichern deine Daten bis zum Widerruf und löschen sie danach. Deine E-Mail-Adresse kann nach der Abmeldung in einer Sperrliste bleiben, damit du sicher keine Mails mehr bekommst (Art. 6 Abs. 1 lit. f DSGVO).",
         ],
@@ -93,12 +94,12 @@ export const legalDe = {
       },
       {
         id: "doi", title: "Double-Opt-in und Protokollierung",
-        paras: ["Nach dem Absenden bekommst du eine E-Mail mit einem Bestätigungslink. Erst wenn du ihn anklickst, bist du eingetragen bzw. ist deine Bewerbung bei uns. Zum Nachweis speichern wir den Zeitpunkt der Anmeldung und der Bestätigung sowie die dabei genutzte IP-Adresse. Rechtsgrundlage ist unsere Pflicht, eine Einwilligung nachweisen zu können (Art. 6 Abs. 1 lit. c in Verbindung mit Art. 7 Abs. 1 DSGVO), und unser berechtigtes Interesse, Missbrauch zu verhindern (Art. 6 Abs. 1 lit. f DSGVO)."],
+        paras: ["Nach dem Absenden der Bewerbung bekommst du eine E-Mail mit einem Bestätigungslink. Erst wenn du ihn anklickst, ist deine Bewerbung bei uns. Bei früheren Einträgen in die Warteliste war es genauso. Zum Nachweis speichern wir den Zeitpunkt der Anmeldung und der Bestätigung sowie die dabei genutzte IP-Adresse. Rechtsgrundlage ist unsere Pflicht, eine Einwilligung nachweisen zu können (Art. 6 Abs. 1 lit. c in Verbindung mit Art. 7 Abs. 1 DSGVO), und unser berechtigtes Interesse, Missbrauch zu verhindern (Art. 6 Abs. 1 lit. f DSGVO)."],
       },
       {
         id: "brevo", title: "Brevo als Auftragsverarbeiter",
         paras: [
-          "Für Warteliste und Bewerbung nutzen wir Brevo: Sendinblue SAS, 106 boulevard Haussmann, 75008 Paris, Frankreich. Brevo verarbeitet die Daten in unserem Auftrag in der EU, mit Brevo besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Mehr dazu in der [Datenschutzerklärung von Brevo](https://www.brevo.com/de/legal/privacypolicy/).",
+          "Für die Backstage-Bewerbung und die früheren Einträge der Warteliste nutzen wir Brevo: Sendinblue SAS, 106 boulevard Haussmann, 75008 Paris, Frankreich. Brevo verarbeitet die Daten in unserem Auftrag in der EU, mit Brevo besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Mehr dazu in der [Datenschutzerklärung von Brevo](https://www.brevo.com/de/legal/privacypolicy/).",
           "Die Formulardaten gehen erst dann an Brevo, wenn du auf Absenden klickst. Beim bloßen Aufruf der Seite besteht keine Verbindung zu Brevo.",
         ],
       },
@@ -108,13 +109,13 @@ export const legalDe = {
       },
       {
         id: "alter", title: "Mindestalter",
-        paras: ["Warteliste und Bewerbung sind erst ab 16 Jahren möglich (Art. 8 DSGVO). Mit dem Häkchen im Formular bestätigst du, dass du mindestens 16 Jahre alt bist."],
+        paras: ["Die Backstage-Bewerbung ist erst ab 16 Jahren möglich (Art. 8 DSGVO), das galt auch für das frühere Formular der Warteliste. Mit dem Häkchen im Formular bestätigst du, dass du mindestens 16 Jahre alt bist."],
       },
       {
         id: "entscheidung", title: "Keine automatisierte Entscheidung, keine Pflicht",
         paras: [
           "Wir treffen keine automatisierten Entscheidungen und betreiben kein Profiling (Art. 22 DSGVO). Über Backstage-Bewerbungen entscheiden Menschen.",
-          "Du bist weder gesetzlich noch vertraglich verpflichtet, uns Daten zu geben. Ohne die Pflichtfelder können wir dich allerdings nicht eintragen oder deine Bewerbung nicht prüfen.",
+          "Du bist weder gesetzlich noch vertraglich verpflichtet, uns Daten zu geben. Ohne die Pflichtfelder können wir deine Bewerbung allerdings nicht prüfen.",
         ],
       },
       {

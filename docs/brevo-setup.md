@@ -1,5 +1,7 @@
 # Brevo einrichten (Warteliste und Backstage)
 
+> **Seit 17.12.2026:** Die Warteliste läuft nur noch in der App (`LINKS.waitlist`). Die Landingpage nutzt Brevo nur noch für Backstage. Liste, Formulare und Einträge der früheren Warteliste in Brevo bleiben unverändert, nichts löschen: Die App lädt diese Kontakte später zum Vorbereiten ihres Profils ein. Die Abschnitte zur Warteliste unten gelten für diese früheren Einträge.
+
 Die Seite schickt beide Formulare direkt an Brevo. Brevo verschickt die Bestätigungsmail (Double-Opt-in) und speichert die Kontakte. Im Code muss danach nur noch `src/lib/brand.ts` ergänzt werden. Zeitaufwand: etwa eine Stunde, plus Wartezeit für die DNS-Einträge.
 
 ## Stand: erledigt (November 2026)

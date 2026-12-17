@@ -3,14 +3,14 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Lock, Shuffle, Sparkles } from "lucide-react";
 import { PreviewLink } from "@/components/showcase/preview-link";
 import { cn } from "@/lib/utils";
-import { APP_NAME } from "@/lib/brand";
+import { APP_NAME, LINKS } from "@/lib/brand";
 import { getDict, hasLocale, href, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { CtaLink, Eyebrow, FaqList, Section, SectionHeading, WebAppLink } from "@/components/site/bits";
 import { MoreInApp } from "@/components/showcase/more-in-app";
 import { Photo } from "@/components/site/photo";
 import { StoreBadges } from "@/components/site/stores";
-import { WaitlistForm } from "@/components/site/waitlist-form";
+import { WaitlistCard } from "@/components/site/waitlist-card";
 import { DeckIntro } from "@/components/site/deck-intro";
 import { HeroShowcase } from "@/components/showcase/hero-showcase";
 import { LayersScene } from "@/components/showcase/layers-scene";
@@ -46,7 +46,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </h1>
             <p className="mt-8 max-w-xl text-lg text-white/85 sm:text-xl [@media(orientation:landscape)_and_(max-height:540px)]:mt-4 [@media(orientation:landscape)_and_(max-height:540px)]:text-base">{t.hero.lead}</p>
             <div className="mt-10 flex flex-col gap-2 sm:flex-row sm:flex-wrap [@media(orientation:landscape)_and_(max-height:540px)]:mt-5">
-              <CtaLink href={href(lang, "warteliste")}>{t.hero.primary} <ArrowUpRight className="size-4" aria-hidden /></CtaLink>
+              <CtaLink href={LINKS.waitlist}>{t.hero.primary} <ArrowUpRight className="size-4" aria-hidden /></CtaLink>
+              {/* mobil direkt unter dem roten Knopf, ab sm unter beiden Knöpfen */}
+              <p className="mt-1 mb-3 max-w-xl text-base text-white/75 sm:order-last sm:mt-2 sm:mb-0 sm:basis-full [@media(orientation:landscape)_and_(max-height:540px)]:text-sm">{t.hero.primaryNote}</p>
               <WebAppLink label={t.stores.webBeta} />
             </div>
             <p className="meta mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-white/70">
@@ -95,7 +97,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <ol className="mt-14 grid gap-3 lg:grid-cols-3">
           {t.access.levels.map((level, i) => {
             const backstage = level.key === "backstage";
-            const to = backstage ? href(lang, "backstage") : level.key === "verified" ? href(lang, "warteliste", undefined, { rolle: "artist" }) : href(lang, "warteliste");
+            const to = backstage ? href(lang, "backstage") : LINKS.waitlist;
             return (
               <li key={level.key} className={cn("gum-card flex min-w-0 flex-col gap-6 p-6 sm:p-8", backstage && "bg-[var(--ink)] text-[var(--bone)] ring-1 ring-[var(--sky)]/25")}>
                 <span className="meta flex items-center gap-2 text-[var(--sky)]">
@@ -190,10 +192,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <p className="meta flex items-center gap-3 text-white/75"><span aria-hidden className="size-2 shrink-0 rounded-full bg-[var(--sky)]" />{t.finalCta.eyebrow}</p>
           <h2 id="final-title" className="poster mt-6 text-[clamp(2.6rem,8vw,7rem)] lg:text-[clamp(3rem,5vw,6rem)]">{t.finalCta.title} <span className="text-[var(--sky)]">{t.finalCta.accent}</span></h2>
           <p className="mt-6 max-w-lg text-white/85 sm:text-lg">{t.finalCta.text}</p>
-          <StoreBadges lang={lang} t={t.stores} className="mt-10" />
+          <StoreBadges t={t.stores} className="mt-10" />
         </div>
         <div className="lg:col-span-6 lg:self-end">
-          <WaitlistForm lang={lang} t={t.waitlistPage} tone="ink" />
+          <WaitlistCard t={t.waitlistPage} />
         </div>
       </section>
     </>

@@ -49,7 +49,7 @@ export const legalEn: LegalTexts = {
         id: "ueberblick", title: "In short",
         paras: [
           "This website is purely informational. It sets no cookies, stores nothing in your browser unless you ask it to and uses no tracking, no analytics and no advertising. Fonts, images and audio samples come from the same server as the site, nothing is loaded from third party servers.",
-          "Beyond that, we only process personal data if you join the waitlist, apply for Backstage or email us.",
+          "Beyond that, we only process personal data if you apply for Backstage or email us. The waitlist runs in the app, not on this website.",
         ],
       },
       {
@@ -75,7 +75,8 @@ export const legalEn: LegalTexts = {
       {
         id: "warteliste", title: "Waitlist",
         paras: [
-          "If you join the waitlist, we process your email address and your role (e.g. fan, artist, venue), optionally your city, and automatically the language of the page and the source (which form you used).",
+          "This website no longer has a waitlist form. The buttons take you to the [waitlist in the app]({waitlistUrl}). Your browser only connects to the app once you click. Whatever you enter there is processed in the app, and the [app’s privacy policy]({appPrivacyUrl}) applies.",
+          "**Earlier entries:** If you signed up using the earlier form on this website, we continue to process your email address and your role (e.g. fan, artist, venue), your city if you gave it, and the language of the page and the source (which form you used).",
           "Purpose: we email you about the app launch and about {appFull}, at most once a month. The legal basis is your consent (Art. 6 (1) (a) GDPR).",
           "You can withdraw your consent at any time via the unsubscribe link in every email or by writing to {email}. Processing up to the withdrawal remains lawful. We keep your data until you withdraw and delete it afterwards. Your email address may stay on a suppression list after you unsubscribe so that you reliably get no more emails (Art. 6 (1) (f) GDPR).",
         ],
@@ -90,12 +91,12 @@ export const legalEn: LegalTexts = {
       },
       {
         id: "doi", title: "Double opt-in and records",
-        paras: ["After you submit, you get an email with a confirmation link. Only once you click it are you on the list or is your application with us. As proof, we store the time of sign up and of confirmation and the IP address used. The legal basis is our obligation to be able to prove consent (Art. 6 (1) (c) in conjunction with Art. 7 (1) GDPR) and our legitimate interest in preventing misuse (Art. 6 (1) (f) GDPR)."],
+        paras: ["After you submit your application, you get an email with a confirmation link. Only once you click it is your application with us. Earlier waitlist entries worked the same way. As proof, we store the time of sign up and of confirmation and the IP address used. The legal basis is our obligation to be able to prove consent (Art. 6 (1) (c) in conjunction with Art. 7 (1) GDPR) and our legitimate interest in preventing misuse (Art. 6 (1) (f) GDPR)."],
       },
       {
         id: "brevo", title: "Brevo as processor",
         paras: [
-          "For the waitlist and applications we use Brevo: Sendinblue SAS, 106 boulevard Haussmann, 75008 Paris, France. Brevo processes the data on our behalf in the EU under a data processing agreement pursuant to Art. 28 GDPR. See the [Brevo privacy policy](https://www.brevo.com/legal/privacypolicy/).",
+          "For Backstage applications and the earlier waitlist entries we use Brevo: Sendinblue SAS, 106 boulevard Haussmann, 75008 Paris, France. Brevo processes the data on our behalf in the EU under a data processing agreement pursuant to Art. 28 GDPR. See the [Brevo privacy policy](https://www.brevo.com/legal/privacypolicy/).",
           "Form data is only sent to Brevo once you click submit. Simply visiting the site creates no connection to Brevo.",
         ],
       },
@@ -105,13 +106,13 @@ export const legalEn: LegalTexts = {
       },
       {
         id: "alter", title: "Minimum age",
-        paras: ["The waitlist and applications are only open to people aged 16 or over (Art. 8 GDPR). By ticking the box in the form you confirm that you are at least 16."],
+        paras: ["Backstage applications are only open to people aged 16 or over (Art. 8 GDPR); the same applied to the earlier waitlist form. By ticking the box in the form you confirm that you are at least 16."],
       },
       {
         id: "entscheidung", title: "No automated decisions, no obligation",
         paras: [
           "We make no automated decisions and do no profiling (Art. 22 GDPR). Backstage applications are decided by people.",
-          "You are under no legal or contractual obligation to give us data. Without the required fields, however, we cannot add you to the list or review your application.",
+          "You are under no legal or contractual obligation to give us data. Without the required fields, however, we cannot review your application.",
         ],
       },
       {
