@@ -1,7 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { LINKS } from "../src/lib/brand";
 import { LEGAL_PATHS, PAGES_BY_LANG } from "./pages";
 
 // Rechtliches: Platzhalter-Check, keine Fremdanfragen und keine Cookies, Footer-Links, Impressum, Datenschutz,
@@ -120,14 +119,14 @@ test("Datenschutz DE: alle Pflichtabschnitte", async ({ page }) => {
   await expect(main).toContainText("17. Dezember 2026");
 });
 
-test("Datenschutz: Warteliste läuft in der App, frühere Einträge bleiben beschrieben", async ({ page }) => {
-  for (const [path, gone, earlier] of [["de/datenschutz/", "kein Formular für die Warteliste mehr", "Frühere Einträge"], ["en/privacy/", "no longer has a waitlist form", "Earlier entries"]]) {
+test("Datenschutz: Warteliste mit Empfängern, Löschfrist, Abmelden und Turnstile", async ({ page }) => {
+  for (const [path, ...texts] of [
+    ["de/datenschutz/", "Supabase Inc. in Frankfurt am Main (EU)", "Vercel", "nach 12 Monaten", "Abmeldelink", "Frühere Einträge"],
+    ["en/privacy/", "Supabase Inc. in Frankfurt am Main (EU)", "Vercel", "after 12 months", "unsubscribe link", "Earlier entries"],
+  ]) {
     await page.goto(path);
-    const section = page.locator("#warteliste");
-    await expect(section).toContainText(gone);
-    await expect(section).toContainText(earlier);
-    await expect(section.locator(`a[href="${LINKS.waitlist}"]`)).toHaveCount(1);
-    await expect(section.locator(`a[href="${LINKS.appPrivacy}"]`)).toHaveCount(1);
+    for (const text of texts) await expect(page.locator("#warteliste"), text).toContainText(text);
+    await expect(page.locator("#turnstile")).toContainText("Cloudflare Inc.");
     await expect(page.getByRole("main")).not.toContainText("{");
   }
 });

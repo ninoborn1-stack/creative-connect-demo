@@ -1,12 +1,11 @@
 import { Fragment } from "react";
-import { LEGAL, LINKS } from "@/lib/brand";
+import { LEGAL } from "@/lib/brand";
 
 // Kleiner Textbaustein für Rechtstexte: füllt {owner}, {company}, {email} usw. aus LEGAL und
 // rendert [Text](https://…) als Link, **Text** fett und die E-Mail-Adresse als mailto-Link.
 const VARS: Record<string, string> = {
   owner: LEGAL.owner, company: LEGAL.company, legalForm: LEGAL.legalForm, email: LEGAL.email,
   authorityName: LEGAL.supervisoryAuthority.name, authorityUrl: LEGAL.supervisoryAuthority.url,
-  waitlistUrl: LINKS.waitlist, appPrivacyUrl: LINKS.appPrivacy,
 };
 export const fillLegal = (text: string) => text.replace(/\{(\w+)\}/g, (m, k: string) => VARS[k] ?? m);
 

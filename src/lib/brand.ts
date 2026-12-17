@@ -33,14 +33,25 @@ export const LINKS = {
   appStore: "", // PLATZHALTER, z. B. "https://apps.apple.com/app/id…"
   playStore: "", // PLATZHALTER, z. B. "https://play.google.com/store/apps/details?id=…"
   webApp: "https://bubblegum-app-mu.vercel.app", // Web-App (Beta, nur mit Einladung)
-  // Die einzige Warteliste: in der App, mit Bestätigung per Mail. Einen Sprachparameter kennt die App nicht (Stand
-  // 17.12.2026), sie wählt DE oder EN nach der Browsersprache. Deshalb dieselbe Adresse für beide Sprachen.
-  waitlist: "https://bubblegum-app-mu.vercel.app/warteliste",
-  appPrivacy: "https://bubblegum-app-mu.vercel.app/datenschutz",
   apply: "", // Bewerbung im Web; leer = Warteliste
 } as const;
 
-// Backstage-Bewerbung über Brevo (Free-Plan, Double-Opt-in). Die Warteliste läuft in der App (LINKS.waitlist).
+// Warteliste: Formular auf /de|en/warteliste/, gesendet wird an die öffentliche Schnittstelle der App (Ablauf und
+// Felder: src/components/site/waitlist-api.ts). Der Turnstile Site Key ist öffentlich, der geheime liegt nur in der App.
+// Leer = Formular sichtbar, Absenden zeigt „Öffnet in Kürze“ (kein Fehler, es geht nichts raus).
+export const WAITLIST_API = {
+  url: "https://bubblegum-app-mu.vercel.app/api/warteliste", // leer = Absenden zeigt „Öffnet in Kürze“
+  turnstileSiteKey: "0x4AAAAAAGMmv7vEnAM5ILzF", // öffentlich, dasselbe Cloudflare-Widget wie in der App
+} as const;
+
+// Grenzen der Schnittstelle. Änderungen immer zusammen mit der App.
+export const WAITLIST_LIMITS = {
+  name: 80, city: 80, bio: 500, genres: 10, link: 300,
+  image: { count: 5, mb: 10 },
+  audio: { count: 2, mb: 20 },
+} as const;
+
+// Backstage-Bewerbung über Brevo (Free-Plan, Double-Opt-in). Die Warteliste läuft über WAITLIST_API.
 // Je Sprache eine eigene Brevo-Formular-Adresse.
 // Einrichtung Schritt für Schritt: docs/brevo-setup.md. Dort aus dem Einbettungscode jedes Formulars die
 // action-URL (https://….sibforms.com/serve/…) kopieren und hier eintragen.

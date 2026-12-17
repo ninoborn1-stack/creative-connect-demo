@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { APP_FULL, LEGAL, LINKS } from "@/lib/brand";
+import { APP_FULL, LEGAL } from "@/lib/brand";
 import { LogoImage } from "@/components/site/logo";
 import { href, type Dict, type Locale } from "@/lib/i18n";
 import { LangLinks } from "@/components/site/lang-links";
@@ -9,7 +9,7 @@ import { MotionToggle } from "@/components/showcase/motion-toggle";
 // Footer: Claim, drei Linkspalten, Rechtslinks, ganz unten der riesige Schriftzug (FooterWordmark)
 export function Footer({ lang, t }: { lang: Locale; t: Dict }) {
   const cols = [
-    { title: t.footer.cols.app, links: [[href(lang, "download"), t.nav.download], [LINKS.waitlist, t.nav.waitlist]] },
+    { title: t.footer.cols.app, links: [[href(lang, "download"), t.nav.download], [href(lang, "warteliste"), t.nav.waitlist]] },
     { title: t.footer.cols.for, links: [[href(lang, "artists"), t.nav.artists], [href(lang, "veranstalter"), t.nav.organizers], [href(lang, "unternehmen"), t.nav.business], [href(lang, "backstage"), t.nav.backstage]] },
     { title: t.footer.cols.company, links: [[href(lang, "presse"), t.nav.press], [`mailto:${LEGAL.email}`, t.footer.contact]] },
   ];
@@ -19,7 +19,7 @@ export function Footer({ lang, t }: { lang: Locale; t: Dict }) {
         <div className="lg:col-span-5">
           <LogoImage height={44} sizes="140px" alt={APP_FULL} className="h-11 w-auto" />
           <p className="mt-4 max-w-md text-2xl leading-tight font-semibold tracking-tight text-balance">{t.footer.claim}</p>
-          <a href={LINKS.waitlist} className="bubble meta mt-8 inline-flex h-12 items-center rounded-full bg-primary px-6 whitespace-nowrap text-primary-foreground transition-colors hover:bg-[color-mix(in_oklch,var(--primary)_88%,white)]">{t.footer.waitlist}</a>
+          <Link href={href(lang, "warteliste")} className="bubble meta mt-8 inline-flex h-12 items-center rounded-full bg-primary px-6 whitespace-nowrap text-primary-foreground transition-colors hover:bg-[color-mix(in_oklch,var(--primary)_88%,white)]">{t.footer.waitlist}</Link>
           <p className="meta mt-3 text-white/60">{t.footer.soon}</p>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-7">
@@ -29,7 +29,7 @@ export function Footer({ lang, t }: { lang: Locale; t: Dict }) {
               <ul className="mt-3">
                 {c.links.map(([to, label]) => (
                   <li key={to}>
-                    {/^(https?:|mailto:)/.test(to) ? (
+                    {to.startsWith("mailto:") ? (
                       <a href={to} className="inline-flex min-h-11 min-w-11 items-center text-base text-white/85 transition-colors hover:text-[var(--sky)] sm:text-sm">{label}</a>
                     ) : (
                       <Link href={to} className="inline-flex min-h-11 min-w-11 items-center text-base text-white/85 transition-colors hover:text-[var(--sky)] sm:text-sm">{label}</Link>

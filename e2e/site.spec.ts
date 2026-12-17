@@ -36,7 +36,7 @@ test("Sprachwechsel behält die Seite", async ({ page }) => {
 test("Startseite auf kleinen Handys (320 × 640): Hauptknopf sofort sichtbar, nichts zu breit", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("de/");
-  await expect(page.getByRole("link", { name: /Profil jetzt vorbereiten/ }).first()).toBeInViewport();
+  await expect(page.getByRole("link", { name: /Platz sichern/ }).first()).toBeInViewport();
   await page.locator("#vorschau").scrollIntoViewIfNeeded(); // lädt die Vorschau nach
   await expect(page.getByTestId("preview")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);

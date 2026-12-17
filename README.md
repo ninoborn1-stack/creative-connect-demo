@@ -45,7 +45,7 @@ Weitere Skripte: `pnpm lint`, `pnpm typecheck`, `pnpm check:dashes` (keine Gedan
 | Backstage | `/backstage/` | Privater Bereich auf Einladung, So funktioniert es, Bewerbungsformular |
 | Bestätigt | `/de/bestaetigt/`, `/en/confirmed/` | Danke-Seite nach der Double-Opt-in-Bestätigung (noindex) |
 | App | `/download/` | Hinweis „iOS, Android und Web · startet bald“ (Store-Badges erst mit echten Store-Links), Web-App, Vorschau |
-| Warteliste | `/warteliste/` | Kurze Seite mit drei Schritten und Knopf zur Warteliste der App (`LINKS.waitlist`), kein Formular, kein automatischer Sprung |
+| Warteliste | `/warteliste/` | Formular mit Angaben, bis zu 5 Bildern und 2 Audiodateien; sendet an die Schnittstelle der App (`WAITLIST_API`), danach Bestätigungsseite |
 | Presse & Kontakt | `/presse/` | Fact Sheet, Kontakt, Pressekit |
 | Impressum, Datenschutz | `/de/impressum/`, `/en/imprint/`, `/de/datenschutz/`, `/en/privacy/` | Betreiberdaten aus `LEGAL` in `brand.ts`, Texte in `src/content/legal-de.ts` und `legal-en.ts` |
 | 404 | jede unbekannte Adresse | zweisprachig (`src/app/global-not-found.tsx`) |
@@ -92,7 +92,7 @@ Die App als Star der Seite, alles ohne Animations-Bibliothek: CSS plus ein klein
 
 ## Formulare mit Brevo (Free-Plan)
 
-Nur noch die Backstage-Bewerbung sendet direkt an Brevo, Brevo verschickt die Double-Opt-in-Mail. Die Warteliste läuft seit 17.12.2026 in der App (`LINKS.waitlist` in `src/lib/brand.ts`); die früheren Einträge bleiben in Brevo.
+Nur noch die Backstage-Bewerbung sendet direkt an Brevo, Brevo verschickt die Double-Opt-in-Mail. Die Warteliste sendet an die App (`WAITLIST_API` in `src/lib/brand.ts`, Ablauf und Felder in `src/components/site/waitlist-api.ts`); solange dort keine Adresse steht, zeigt das Formular „Öffnet in Kürze“. Die früheren Einträge bleiben in Brevo.
 
 - **Backstage-Bewerbung** (`/backstage/`): Name, Künstler- oder Firmenname, E-Mail, Rolle, Stadt, Land, Links, Empfohlen von, Nachricht; dazu `SPRACHE` und `QUELLE=backstage`
 
@@ -145,7 +145,7 @@ src/lib/i18n.ts         Sprachen, Seiten-Slugs, href(lang, slug)
 src/content/de.ts, en.ts      alle Seitentexte
 src/content/preview-data.ts   Inhalte der App-Vorschau
 src/app/[lang]/         Layout und Seiten; src/app/sitemap.ts, robots.ts, manifest.ts, global-not-found.tsx
-src/components/site/    Header, Footer, Bausteine, Fotos, Store-Buttons, Wartelisten-Karte, Rechtsseiten
+src/components/site/    Header, Footer, Bausteine, Fotos, Store-Buttons, Wartelisten-Formular und -Karte, Rechtsseiten
 src/components/preview/ interaktive App-Vorschau (Rahmen, Platzhalter, Loader, App)
 scripts/                images.mjs, brand-assets.mjs, postbuild.mjs, serve.mjs
 docs/                   Design-Konzept, Konventionen

@@ -3,7 +3,7 @@
 import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import { BREVO_FIELDS } from "@/lib/brand";
 
-// Gemeinsame Sendelogik für die Brevo-Formulare (nur noch Backstage, die Warteliste läuft in der App).
+// Gemeinsame Sendelogik für die Brevo-Formulare (nur noch Backstage, die Warteliste sendet an die App, siehe waitlist-api.ts).
 //
 // So funktioniert es: Brevo-Formulare nehmen einen normalen POST an die action-URL aus dem Einbettungscode an.
 // Wir senden application/x-www-form-urlencoded per fetch mit mode: "no-cors", weil Brevo keine CORS-Header
