@@ -41,7 +41,7 @@ async function fill(page: Page) {
   const form = page.getByTestId("waitlist-form");
   await form.locator('[name="name"]').fill("Mila Sternberg");
   await form.locator('[name="email"]').fill("Mila@Example.com");
-  await form.locator('[name="role"]').selectOption("artist");
+  await form.locator('[name="roles"][value="artist"]').check();
   await form.locator('[name="city"]').fill("Köln");
   await form.getByTestId("consent").check();
   return form;
@@ -49,8 +49,8 @@ async function fill(page: Page) {
 
 for (const lang of ["de", "en"] as const) {
   const t = lang === "de"
-    ? { cta: "Platz sichern", nav: "Warteliste", done: "Fast geschafft, bestätige deine Mail.", name: "Bitte gib deinen Namen ein.", privacy: ["Supabase", "12 Monaten", "Abmelden"] }
-    : { cta: "Save your spot", nav: "Waitlist", done: "Almost there, confirm your email.", name: "Please enter your name.", privacy: ["Supabase", "12 months", "unsubscribe"] };
+    ? { cta: "Platz sichern", nav: "Warteliste", done: "Fast geschafft, bestätige deine Mail.", wait: "Die Mail kann ein paar Minuten dauern. Schau auch im Spam-Ordner nach.", role: "Bitte wähl mindestens eine Rolle aus.", name: "Bitte gib deinen Namen ein.", privacy: ["Supabase", "12 Monaten", "Abmelden"] }
+    : { cta: "Save your spot", nav: "Waitlist", done: "Almost there, confirm your email.", wait: "The email can take a few minutes. Also check your spam folder.", role: "Please pick at least one role.", name: "Please enter your name.", privacy: ["Supabase", "12 months", "unsubscribe"] };
   const own = new RegExp(`/${lang}/warteliste/(\\?rolle=\\w+)?$`);
 
   test(`${lang}: alle Wartelisten-Knöpfe führen auf die eigene Seite, keiner in die App`, async ({ page }) => {
@@ -81,6 +81,7 @@ for (const lang of ["de", "en"] as const) {
     await page.goto(`${lang}/warteliste/`);
     for (const text of t.privacy) await expect(page.getByTestId("privacy-short")).toContainText(text);
     const form = await fill(page);
+    await form.locator('[name="roles"][value="label"]').check();
     await form.locator('[name="genres"][value="Techno"]').check();
     await form.locator('[name="genres"][value="Fotografie"]').check();
     await form.locator('[name="bio"]').fill("Singer-Songwriterin");
@@ -93,9 +94,10 @@ for (const lang of ["de", "en"] as const) {
     await expect(page.getByRole("progressbar")).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(t.done);
     await expect(page.getByTestId("form-success")).toContainText("mila@example.com");
+    await expect(page.getByTestId("form-success")).toContainText(t.wait);
     await expect(page.getByTestId("waitlist-form")).toHaveCount(0);
     expect(log.created).toEqual([{
-      name: "Mila Sternberg", email: "mila@example.com", role: "artist", city: "Köln", genres: ["Techno", "Fotografie"], bio: "Singer-Songwriterin",
+      name: "Mila Sternberg", email: "mila@example.com", roles: ["artist", "label"], role: "artist", city: "Köln", genres: ["Techno", "Fotografie"], bio: "Singer-Songwriterin",
       links: { instagram: "https://instagram.com/mila.st", website: "https://mila.example.com/" }, consent: true, locale: lang, website: "", captchaToken: "tok",
       files: [{ kind: "image", name: "a.png", type: "image/png", size: 2000 }, { kind: "image", name: "b.png", type: "image/png", size: 2000 }, { kind: "audio", name: "song.mp3", type: "audio/mpeg", size: 3000 }],
     }]);
@@ -110,6 +112,7 @@ for (const lang of ["de", "en"] as const) {
     await form.getByRole("button", { name: t.cta }).click();
     for (const k of ["name", "email", "role", "city", "consent"]) await expect(page.getByTestId(`error-${k}`)).toBeVisible();
     await expect(page.getByTestId("error-name")).toHaveText(t.name);
+    await expect(page.getByTestId("error-role")).toHaveText(t.role);
     await expect(form.locator('[name="name"]')).toBeFocused();
     await expect(form.locator('[name="name"]')).toHaveAttribute("aria-invalid", "true");
     await form.locator('[name="name"]').fill("Mila");
@@ -212,7 +215,8 @@ test("Links nur vom passenden Dienst, höchstens 10 Genres, Fehler der App lande
 test("Turnstile lädt erst beim Benutzen, Rolle per Adresse vorbelegt", async ({ page }) => {
   const log = await mock(page);
   await page.goto("de/warteliste/?rolle=veranstalter");
-  await expect(page.locator('[name="role"]')).toHaveValue("organizer");
+  await expect(page.locator('[name="roles"]:checked')).toHaveCount(1);
+  await expect(page.locator('[name="roles"][value="organizer"]')).toBeChecked();
   await page.waitForTimeout(500);
   expect(log.turnstile).toBe(0);
   await page.locator('[name="name"]').focus();
@@ -230,4 +234,37 @@ test("Wartelisten-Seite passt bei 320, 375 und 1440 px, auch mit Fehlern und lan
     await expect(page.getByTestId("error-name")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `${lang} ${width}`).toBeLessThanOrEqual(0);
   }
+});
+
+test("Rollen: mindestens 1, höchstens 4, Fehler am Feld, Fehler der App landet am Feld", async ({ page }) => {
+  const log = await mock(page, { create: { status: 422, body: { error: "invalid_field", field: "roles" } } });
+  await page.goto("de/warteliste/");
+  const form = await fill(page);
+  await form.locator('[name="roles"][value="artist"]').uncheck();
+  await form.getByRole("button", { name: "Platz sichern" }).click();
+  await expect(page.getByTestId("error-role")).toHaveText("Bitte wähl mindestens eine Rolle aus.");
+  await expect(page.getByTestId("roles")).toBeFocused();
+  expect(log.created).toEqual([]);
+  for (const v of ["fan", "artist", "studio", "organizer"]) await form.locator(`[name="roles"][value="${v}"]`).check();
+  await expect(page.getByTestId("error-role")).toHaveCount(0);
+  await expect(form.locator('[name="roles"]:disabled')).toHaveCount(5);
+  await expect(form.locator('[name="roles"][value="model"]')).toBeDisabled();
+  await form.locator('[name="roles"][value="fan"]').uncheck();
+  await expect(form.locator('[name="roles"]:disabled')).toHaveCount(0);
+  await form.locator('[name="roles"][value="model"]').check();
+  await page.waitForTimeout(100);
+  await form.getByRole("button", { name: "Platz sichern" }).click();
+  await expect(page.getByTestId("error-role")).toBeVisible();
+  expect(log.created[0]).toMatchObject({ roles: ["artist", "studio", "organizer", "model"], role: "artist" });
+});
+
+test("kleine Dateien zeigen KB statt 0,0 MB", async ({ page }) => {
+  await mock(page);
+  await page.goto("de/warteliste/");
+  const images = page.getByTestId("files-image");
+  await images.locator("input").setInputFiles([png("winzig.png", 300), png("klein.png", 40_000), png("gross.png", 3 * 1024 * 1024)]);
+  await expect(images.getByRole("listitem").nth(0)).toContainText("1 KB");
+  await expect(images.getByRole("listitem").nth(1)).toContainText("39 KB");
+  await expect(images.getByRole("listitem").nth(2)).toContainText("3,0 MB");
+  await expect(images).not.toContainText("0,0 MB");
 });

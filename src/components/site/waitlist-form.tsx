@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, ChevronDown, FileAudio, ImageIcon, Loader2, MailCheck, Plus, X } from "lucide-react";
+import { Check, FileAudio, ImageIcon, Loader2, MailCheck, Plus, X } from "lucide-react";
 import { WAITLIST_LIMITS as MAX } from "@/lib/brand";
 import { href, type Dict, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,7 @@ import { Turnstile } from "@/components/site/turnstile";
 import { ACCEPT, apiConfig, ApiError, checkFile, createEntry, fileIndex, fileType, finishEntry, normalizeLink, uploadFile, validEmail, type FileKind, type LinkKey, type Session } from "@/components/site/waitlist-api";
 
 // Warteliste: Angaben, bis zu 5 Bilder und 2 Audiodateien, Einwilligung, Turnstile. Ablauf der Schnittstelle: waitlist-api.ts.
-// Rolle per URL vorbelegbar (?rolle=artist). Alte Links mit den früheren Werten werden umgelenkt.
+// Rollen (1 bis 4) als Chips, die erste per URL vorbelegbar (?rolle=artist). Alte Links mit den früheren Werten werden umgelenkt.
 const LEGACY_ROLES: Record<string, string> = { venue: "studio", veranstalter: "organizer", unternehmen: "company", producer: "artist" };
 const LINKS: [LinkKey, string, string][] = [
   ["instagram", "Instagram", "@name"], ["spotify", "Spotify", "open.spotify.com/artist/…"], ["soundcloud", "SoundCloud", "soundcloud.com/name"], ["website", "", "name.de"],
@@ -21,8 +21,12 @@ type Item = { id: number; kind: FileKind; file: File; preview?: string; loaded: 
 type FieldKey = "name" | "email" | "role" | "city" | "genres" | "bio" | "consent" | FileKind | LinkKey;
 type Errors = Partial<Record<FieldKey, string>>;
 const ORDER: FieldKey[] = ["name", "email", "role", "city", "genres", "bio", "instagram", "spotify", "soundcloud", "website", "image", "audio", "consent"];
-const mb = (bytes: number, lang: Locale) => (bytes / 1024 / 1024).toLocaleString(lang, { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 let nextId = 1;
+const CHIP = "relative inline-flex min-h-11 cursor-pointer items-center rounded-full border border-foreground/30 px-4 text-base transition-colors select-none has-checked:border-[var(--sky)] has-checked:bg-[var(--sky)] has-checked:text-[var(--ink)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[var(--sky)] sm:text-sm";
+// Dateigröße lesbar: unter 1 MB in KB, sonst MB mit einer Nachkommastelle
+const size = (bytes: number, lang: Locale) => bytes < 1024 * 1024
+  ? `${Math.max(1, Math.round(bytes / 1024)).toLocaleString(lang)} KB`
+  : `${(bytes / 1024 / 1024).toLocaleString(lang, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} MB`;
 
 export function WaitlistForm({ lang, t, intro }: { lang: Locale; t: Dict["waitlistPage"]; intro: React.ReactNode }) {
   const f = t.form, id = useId();
@@ -42,8 +46,8 @@ export function WaitlistForm({ lang, t, intro }: { lang: Locale; t: Dict["waitli
 
   const raw = useSearchParam("rolle");
   const preset = raw ? LEGACY_ROLES[raw] ?? raw : "";
-  const [chosen, setChosen] = useState<string | null>(null);
-  const role = chosen ?? (preset in f.roles ? preset : "");
+  const [chosen, setChosen] = useState<string[] | null>(null);
+  const roles = chosen ?? (preset in f.roles ? [preset] : []);
 
   const onToken = useCallback((v: string) => { token.current = v; }, []);
   useEffect(() => {
@@ -100,10 +104,10 @@ export function WaitlistForm({ lang, t, intro }: { lang: Locale; t: Dict["waitli
 
     if (!session.current) {
       const next: Errors = {};
-      const entry = { name: get("name"), email: get("email").toLowerCase(), role, city: get("city"), genres, bio: bio.trim() };
+      const entry = { name: get("name"), email: get("email").toLowerCase(), roles, role: roles[0] ?? "", city: get("city"), genres, bio: bio.trim() };
       if (!entry.name) next.name = f.errors.name;
       if (!validEmail(entry.email)) next.email = f.errors.email;
-      if (!role) next.role = f.errors.role;
+      if (!roles.length || roles.length > MAX.roles) next.role = f.errors.role;
       if (!entry.city) next.city = f.errors.city;
       if (entry.bio.length > MAX.bio) next.bio = f.errors.bio;
       const links: Partial<Record<LinkKey, string>> = {};
@@ -133,7 +137,7 @@ export function WaitlistForm({ lang, t, intro }: { lang: Locale; t: Dict["waitli
         const err = e instanceof ApiError ? e : new ApiError("generic");
         const file = items[fileIndex(err.field)];
         if (file) return fail({ [file.kind]: fileError(err.code, file) }, f.errors.summary);
-        const key = err.field?.replace(/^links\./, "").replace(/\[.*$/, "") as FieldKey | undefined;
+        const key = err.field?.replace(/^links\./, "").replace(/\[.*$/, "").replace(/^roles$/, "role") as FieldKey | undefined;
         if (key && ORDER.includes(key)) return fail({ [key]: (f.errors as Record<string, string>)[key] ?? linkError(key as LinkKey) }, f.errors.summary);
         return fail({}, general(err));
       }
@@ -211,23 +215,25 @@ export function WaitlistForm({ lang, t, intro }: { lang: Locale; t: Dict["waitli
             <input {...aria("email")} name="email" type="email" required maxLength={254} autoComplete="email" inputMode="email" autoCapitalize="none" placeholder={f.emailPlaceholder} onChange={() => clear("email")} className={field("email")} />
             {err("email")}
           </div>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="min-w-0 space-y-1.5">
-              {label("role", f.role)}
-              <div className="relative">
-                <select {...aria("role")} name="role" required value={role} onChange={(e) => { setChosen(e.target.value); clear("role"); }} className={cn(field("role"), "appearance-none bg-background pr-11 text-ellipsis")}>
-                  <option value="" disabled>{f.rolePlaceholder}</option>
-                  {Object.entries(f.roles).map(([value, text]) => <option key={value} value={value}>{text}</option>)}
-                </select>
-                <ChevronDown aria-hidden className="pointer-events-none absolute top-3.5 right-4 size-5 text-[var(--sky)]" />
-              </div>
-              {err("role")}
+          <div role="group" aria-labelledby={`${id}-role-label`} aria-describedby={describe("role", true)} className="space-y-2">
+            <p id={`${id}-role-label`} className="meta">{f.role}</p>
+            <p id={`${fieldId("role")}-hint`} className="text-base text-muted-foreground sm:text-sm">{f.roleHint}</p>
+            <div className="flex flex-wrap gap-2" id={fieldId("role")} tabIndex={-1} data-testid="roles">
+              {Object.entries(f.roles).map(([value, text]) => {
+                const on = roles.includes(value), full = roles.length >= MAX.roles && !on;
+                return (
+                  <label key={value} className={cn(CHIP, errors.role && "border-[var(--red-text)]", full && "pointer-events-none opacity-50")}>
+                    <input type="checkbox" name="roles" value={value} checked={on} disabled={full} aria-invalid={errors.role ? true : undefined} onChange={(e) => { setChosen(e.target.checked ? [...roles, value] : roles.filter((x) => x !== value)); clear("role"); }} className="absolute inset-0 cursor-pointer opacity-0" />{text}
+                  </label>
+                );
+              })}
             </div>
-            <div className="min-w-0 space-y-1.5">
-              {label("city", f.city)}
-              <input {...aria("city")} name="city" type="text" required maxLength={MAX.city} autoComplete="address-level2" placeholder={f.cityPlaceholder} onChange={() => clear("city")} className={field("city")} />
-              {err("city")}
-            </div>
+            {err("role")}
+          </div>
+          <div className="space-y-1.5">
+            {label("city", f.city)}
+            <input {...aria("city")} name="city" type="text" required maxLength={MAX.city} autoComplete="address-level2" placeholder={f.cityPlaceholder} onChange={() => clear("city")} className={field("city")} />
+            {err("city")}
           </div>
         </fieldset>
 
@@ -238,7 +244,7 @@ export function WaitlistForm({ lang, t, intro }: { lang: Locale; t: Dict["waitli
             <p className="text-base text-muted-foreground sm:text-sm">{f.genresHint}</p>
             <div className="flex flex-wrap gap-2" id={fieldId("genres")} tabIndex={-1}>
               {Object.entries(f.genreLabels).map(([value, text]) => (
-                <label key={value} className={cn("relative inline-flex min-h-11 cursor-pointer items-center rounded-full border border-foreground/30 px-4 text-base transition-colors select-none has-checked:border-[var(--sky)] has-checked:bg-[var(--sky)] has-checked:text-[var(--ink)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[var(--sky)] sm:text-sm", genres.length >= MAX.genres && !genres.includes(value) && "pointer-events-none opacity-50")}>
+                <label key={value} className={cn(CHIP, genres.length >= MAX.genres && !genres.includes(value) && "pointer-events-none opacity-50")}>
                   <input type="checkbox" name="genres" value={value} checked={genres.includes(value)} disabled={genres.length >= MAX.genres && !genres.includes(value)} onChange={(e) => { setGenres(e.target.checked ? [...genres, value] : genres.filter((g) => g !== value)); clear("genres"); }} className="absolute inset-0 cursor-pointer opacity-0" />{text}
                 </label>
               ))}
@@ -284,7 +290,7 @@ export function WaitlistForm({ lang, t, intro }: { lang: Locale; t: Dict["waitli
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-base sm:text-sm">{x.file.name}</span>
                           <span className="block text-sm text-muted-foreground tabular-nums">
-                            {x.status === "uploading" ? `${Math.round((x.loaded / x.file.size) * 100)} %` : `${mb(x.file.size, lang)} MB`}
+                            {x.status === "uploading" ? `${Math.round((x.loaded / x.file.size) * 100)} %` : size(x.file.size, lang)}
                           </span>
                         </span>
                         {x.status === "done" ? <span className="grid size-11 shrink-0 place-items-center"><Check className="size-5 text-[var(--sky)]" aria-label={f.uploaded} /></span>

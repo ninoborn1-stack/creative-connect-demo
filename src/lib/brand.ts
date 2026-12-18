@@ -46,7 +46,7 @@ export const WAITLIST_API = {
 
 // Grenzen der Schnittstelle. Änderungen immer zusammen mit der App.
 export const WAITLIST_LIMITS = {
-  name: 80, city: 80, bio: 500, genres: 10, link: 300,
+  name: 80, city: 80, bio: 500, roles: 4, genres: 10, link: 300,
   image: { count: 5, mb: 10 },
   audio: { count: 2, mb: 20 },
 } as const;

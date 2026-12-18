@@ -285,7 +285,7 @@ export const de = {
       email: "E-Mail-Adresse",
       emailPlaceholder: "du@beispiel.de",
       role: "Ich bin …",
-      rolePlaceholder: "Bitte wählen",
+      roleHint: "Wähle 1 bis 4 aus.",
       // Schlüssel = Kontotypen der App (packages/core ACCOUNT_TYPES)
       roles: { fan: "Fan", artist: "Artist oder Kreative:r", studio: "Studio oder Location", organizer: "Veranstalter:in", label: "Label, Management, Booking", company: "Unternehmen oder Marke", gallery: "Galerie, Kuration, Medien", model: "Model", fashion_design: "Fashion Design" },
       city: "Stadt",
@@ -317,12 +317,12 @@ export const de = {
       retry: "Noch mal versuchen",
       successTitle: "Fast geschafft, bestätige deine Mail.",
       successText: "Wir haben dir einen Link an {email} geschickt. Er gilt 7 Tage. Erst wenn du dort bestätigst, stehst du auf der Warteliste.",
-      successSpam: "Nichts da? Schau im Spam-Ordner nach.",
+      successSpam: "Die Mail kann ein paar Minuten dauern. Schau auch im Spam-Ordner nach.",
       errors: {
         summary: "Bitte prüf die markierten Felder.",
         name: "Bitte gib deinen Namen ein.",
         email: "Bitte gib eine gültige E-Mail-Adresse ein.",
-        role: "Bitte wähl aus, was du bist.",
+        role: "Bitte wähl mindestens eine Rolle aus.",
         city: "Bitte gib deine Stadt ein.",
         genres: "Bitte prüf deine Genres.",
         bio: "Deine Bio ist zu lang.",

@@ -11,8 +11,9 @@ import { WAITLIST_API, WAITLIST_LIMITS } from "@/lib/brand";
 
 export type FileKind = "image" | "audio";
 export type LinkKey = "instagram" | "spotify" | "soundcloud" | "website";
+// roles: 1 bis 4 Kontotypen. role = erste Rolle, für die Schnittstelle vor der Umstellung auf roles.
 export type Entry = {
-  name: string; email: string; role: string; city: string; genres: string[]; bio: string;
+  name: string; email: string; roles: string[]; role: string; city: string; genres: string[]; bio: string;
   links: Partial<Record<LinkKey, string>>; consent: true; locale: "de" | "en"; website: string; captchaToken: string;
   files: { kind: FileKind; name: string; type: string; size: number }[];
 };
